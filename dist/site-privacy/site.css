@@ -87,3 +87,5 @@ html[data-site-profile=portfolio] .container{max-width:var(--site-width)}
 
 .site-header [data-site-home]{min-width:44px;min-height:44px;padding:0}
 .site-header [data-site-home] img{display:block;width:32px;height:32px;max-width:none;border-radius:8px;object-fit:contain}
+.site-footer [data-site-home]{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-left:0;font-weight:650;white-space:nowrap}
+.site-footer [data-site-home] img{display:block;width:24px;height:24px;border-radius:6px;object-fit:contain}

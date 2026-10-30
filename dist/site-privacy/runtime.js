@@ -277,11 +277,15 @@
     for (const button of document.querySelectorAll('.site-policy-action')) button.addEventListener('click', () => {
       void api.open(button).catch(() => { button.textContent = lang() === 'it' ? 'Preferenze non disponibili' : 'Preferences unavailable'; });
     });
-    const homeLink = (image = false) => {
+    const homeLink = (withText = false) => {
       const link = document.createElement('a'); link.href = 'https://www.giacomel.info/'; link.dataset.siteHome = '';
-      if (image) {
-        const icon = document.createElement('img'); icon.src = new URL('favicon.svg', base); icon.width = 32; icon.height = 32; icon.alt = ''; link.appendChild(icon);
-      } else link.textContent = 'giacomel.info';
+      link.setAttribute('aria-label', lang() === 'it' ? 'Torna alla homepage' : 'Back to homepage');
+      const icon = document.createElement('img'); icon.src = new URL('favicon.svg', base); icon.width = 32; icon.height = 32; icon.alt = '';
+      icon.className = 'site-home-icon';
+      link.appendChild(icon);
+      if (withText) {
+        const text = document.createElement('span'); text.textContent = 'giacomel.info'; link.appendChild(text);
+      }
       return link;
     };
     let header = document.querySelector('[data-site-header]');
@@ -293,13 +297,13 @@
       const button = document.createElement('button'); button.type = 'button'; button.dataset.siteLanguage = language; button.lang = language; button.textContent = language.toUpperCase();
       languages.appendChild(button);
     }
-    nav.append(homeLink(true), languages); header.appendChild(nav); document.body.prepend(header);
+    nav.append(homeLink(false), languages); header.appendChild(nav); document.body.prepend(header);
     }
     for (const button of header.querySelectorAll('[data-site-language]')) button.addEventListener('click', () => setLanguage(button.dataset.siteLanguage));
     let footer = document.querySelector('[data-site-footer]');
     if (!footer) {
     footer = document.createElement('footer'); footer.className = 'site-footer'; footer.dataset.siteFooter = '';
-    const inner = document.createElement('nav'); inner.className = 'site-shell-inner'; inner.dataset.siteNav = ''; inner.append(homeLink(), makeChoices()); footer.appendChild(inner); document.body.appendChild(footer);
+    const inner = document.createElement('nav'); inner.className = 'site-shell-inner'; inner.dataset.siteNav = ''; inner.append(homeLink(true), makeChoices()); footer.appendChild(inner); document.body.appendChild(footer);
     } else for (const button of footer.querySelectorAll('[data-site-privacy-open]')) bindChoices(button);
     translate();
     let attached = false;

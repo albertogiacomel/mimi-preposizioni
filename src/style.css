@@ -81,6 +81,24 @@ body.ag-game * {
   flex-wrap: wrap;
 }
 
+.ag-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+
+.ag-home-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
 .ag-kit-controls {
   display: flex;
   align-items: center;
