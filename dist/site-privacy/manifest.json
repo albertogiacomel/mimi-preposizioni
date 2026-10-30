@@ -5,7 +5,7 @@
   "source": {
     "repository": "albertogiacomel/videogames-kit",
     "commit": "8cf4f084a44839867746fa94ce8ae42d62c375bd",
-    "dirty": false
+    "dirty": true
   },
   "files": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "path": "design-tokens.css",
-      "bytes": 3003,
-      "sha256": "130f11411e4f42059b16f74f95cf7e5ce295af4956133b78c0fab799d1dae2d1"
+      "bytes": 3960,
+      "sha256": "73b4f8c364f8b2833f9f4a582faf40e66bae3de7f1291dd190b0c6c6b05ed271"
     },
     {
       "path": "fonts/inter-latin.woff2",

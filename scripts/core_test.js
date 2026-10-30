@@ -7,6 +7,7 @@ import {
   pickRandomPreposition,
   validateAnswer
 } from '../src/core.ts';
+import { normalizeForSpeech } from '../src/audio.ts';
 
 test('Tutte le 7 preposizioni richieste sono definite', () => {
   const expected = ['on', 'in', 'under', 'in front of', 'behind', 'next to', 'between'];
@@ -48,4 +49,16 @@ test('Stato iniziale del gioco', () => {
   assert.equal(state.currentPrep, 'on');
   assert.equal(state.stars, 0);
   assert.equal(state.targetPrep, null);
+});
+
+test('Normalizzazione vocale inglese e italiana per evitare lo spelling delle lettere maiuscole', () => {
+  assert.equal(normalizeForSpeech('The cat is ON the box!'), 'The cat is on the box!');
+  assert.equal(normalizeForSpeech('The cat is IN the box!'), 'The cat is in the box!');
+  assert.equal(normalizeForSpeech('The cat is UNDER the box!'), 'The cat is under the box!');
+  assert.equal(normalizeForSpeech('The cat is IN FRONT OF the box!'), 'The cat is in front of the box!');
+  assert.equal(normalizeForSpeech('Put Mimi ON the box!'), 'Put Mimi on the box!');
+  assert.equal(normalizeForSpeech('ON'), 'on');
+  assert.equal(normalizeForSpeech('IN'), 'in');
+  assert.equal(normalizeForSpeech('Il gatto è SOPRA la scatola!'), 'Il gatto è sopra la scatola!');
+  assert.equal(normalizeForSpeech('Where is Mimi?'), 'Where is Mimi?');
 });

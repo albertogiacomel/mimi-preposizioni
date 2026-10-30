@@ -211,7 +211,7 @@ class MimiApp {
       }
     }
 
-    speakText(`Put Mimi ${data.enWord} the box!`, 'en-US');
+    speakText(`Put Mimi ${data.enWord.toLowerCase()} the box!`, 'en-US');
   }
 
   private handleCardClick(key: PrepositionKey): void {

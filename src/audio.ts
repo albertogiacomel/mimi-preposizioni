@@ -109,18 +109,34 @@ export function playMeowSound(): void {
   }
 }
 
+/**
+ * Normalizes text for speech synthesis:
+ * Converts words with 2 or more uppercase letters (e.g. "ON", "IN", "UNDER") to lowercase,
+ * so speech synthesis engines pronounce them phonetically instead of spelling them
+ * out letter-by-letter as abbreviations/acronyms (e.g. "O-N" or "I-N").
+ */
+export function normalizeForSpeech(text: string): string {
+  if (!text) return '';
+  return text.replace(/\b[A-Z]{2,}\b/g, (match) => match.toLowerCase());
+}
+
 export function speakText(text: string, lang = 'en-US'): void {
   if (!voiceEnabled || !('speechSynthesis' in window)) return;
 
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const cleanText = normalizeForSpeech(text);
+    const utterance = new SpeechSynthesisUtterance(cleanText);
     utterance.lang = lang;
     utterance.rate = 0.88; // Slow, friendly pace for young children
     utterance.pitch = 1.15;
 
     const voices = window.speechSynthesis.getVoices();
-    const matchingVoice = voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+    const cleanLang = lang.toLowerCase();
+    const baseLang = cleanLang.slice(0, 2);
+    const matchingVoice =
+      voices.find((v) => v.lang.toLowerCase() === cleanLang) ||
+      voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(baseLang));
     if (matchingVoice) {
       utterance.voice = matchingVoice;
     }
