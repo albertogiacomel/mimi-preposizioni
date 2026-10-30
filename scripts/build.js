@@ -6,9 +6,12 @@ import { build } from 'esbuild';
 
 const root = resolve(import.meta.dirname, '..');
 
-const [html, css] = await Promise.all([
+const [html, css, kitTokensCss, kitUiCss, kitIntegrationCss] = await Promise.all([
   readFile(join(root, 'src/index.html'), 'utf8'),
-  readFile(join(root, 'src/style.css'), 'utf8')
+  readFile(join(root, 'src/style.css'), 'utf8'),
+  readFile(join(root, '../videogames-kit/site-privacy/design-tokens.css'), 'utf8'),
+  readFile(join(root, '../videogames-kit/styles/game-ui.css'), 'utf8'),
+  readFile(join(root, '../videogames-kit/styles/integration.css'), 'utf8')
 ]);
 
 const bundle = await build({
@@ -23,7 +26,9 @@ const bundle = await build({
 const script = bundle.outputFiles[0].text;
 new Script(script); // Syntax validation
 
-let output = html.replace('<link rel="stylesheet" href="style.css">', `<style>\n${css}\n</style>`);
+const combinedCss = `${kitTokensCss}\n${kitUiCss}\n${kitIntegrationCss}\n${css}`;
+
+let output = html.replace('<link rel="stylesheet" href="style.css">', `<style>\n${combinedCss}\n</style>`);
 output = output.replace('<script type="module" src="app.js"></script>', `<script>\n${script}\n</script>`);
 
 const bytes = Buffer.byteLength(output, 'utf8');

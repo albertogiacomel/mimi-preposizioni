@@ -11,15 +11,19 @@ import {
 } from './core.js';
 import {
   unlockAudio,
+  stopAllAudio,
+  configureAudioChannels,
   playSuccessSound,
   playWrongSound,
   playPopSound,
   playMeowSound,
   speakText
 } from './audio.js';
+import { mountSharedUI, type SharedUIHandle } from './site-ui.js';
 
 class MimiApp {
   private state = createInitialState();
+  private sharedUI!: SharedUIHandle;
   private confettiParticles: Array<{
     x: number;
     y: number;
@@ -36,6 +40,18 @@ class MimiApp {
   private confettiCtx!: CanvasRenderingContext2D;
 
   public init(): void {
+    this.sharedUI = mountSharedUI({
+      onStopAudio: () => stopAllAudio()
+    });
+
+    // Synchronize audio configuration
+    setInterval(() => {
+      configureAudioChannels({
+        sound: this.sharedUI.canPlaySound(),
+        voice: this.sharedUI.canSpeak()
+      });
+    }, 250);
+
     this.state.stars = loadStars();
     this.setupElements();
     this.setupConfetti();
@@ -144,6 +160,7 @@ class MimiApp {
   }
 
   public speakCurrent(isEnglish = true): void {
+    if (!this.sharedUI.canSpeak()) return;
     const data = PREPOSITIONS[this.state.currentPrep];
     if (isEnglish) {
       speakText(data.enSentence, 'en-US');

@@ -4,6 +4,13 @@
  */
 
 let audioCtx: AudioContext | null = null;
+let soundEnabled = true;
+let voiceEnabled = true;
+
+export function configureAudioChannels({ sound, voice }: { sound: boolean; voice: boolean }): void {
+  soundEnabled = sound;
+  voiceEnabled = voice;
+}
 
 function getAudioContext(): AudioContext {
   if (!audioCtx) {
@@ -24,7 +31,16 @@ export function unlockAudio(): void {
   }
 }
 
+export function stopAllAudio(): void {
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {}
+  }
+}
+
 export function playTone(freq: number, type: OscillatorType = 'sine', duration = 0.2, gainLevel = 0.25): void {
+  if (!soundEnabled) return;
   try {
     const ctx = getAudioContext();
     const osc = ctx.createOscillator();
@@ -48,6 +64,7 @@ export function playTone(freq: number, type: OscillatorType = 'sine', duration =
 }
 
 export function playSuccessSound(): void {
+  if (!soundEnabled) return;
   playTone(523.25, 'triangle', 0.12, 0.2); // C5
   setTimeout(() => playTone(659.25, 'triangle', 0.12, 0.2), 100); // E5
   setTimeout(() => playTone(783.99, 'triangle', 0.22, 0.22), 200); // G5
@@ -55,15 +72,18 @@ export function playSuccessSound(): void {
 }
 
 export function playWrongSound(): void {
+  if (!soundEnabled) return;
   playTone(260, 'sawtooth', 0.2, 0.15);
   setTimeout(() => playTone(196, 'sawtooth', 0.3, 0.15), 150);
 }
 
 export function playPopSound(): void {
+  if (!soundEnabled) return;
   playTone(880, 'sine', 0.08, 0.18);
 }
 
 export function playMeowSound(): void {
+  if (!soundEnabled) return;
   try {
     const ctx = getAudioContext();
     const osc = ctx.createOscillator();
@@ -90,7 +110,7 @@ export function playMeowSound(): void {
 }
 
 export function speakText(text: string, lang = 'en-US'): void {
-  if (!('speechSynthesis' in window)) return;
+  if (!voiceEnabled || !('speechSynthesis' in window)) return;
 
   try {
     window.speechSynthesis.cancel();

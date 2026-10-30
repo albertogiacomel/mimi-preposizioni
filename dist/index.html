@@ -4,7 +4,116 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mimi & The Magic Box - Impara le Preposizioni di Luogo!</title>
+  <link rel="icon" href="./site-privacy/favicon.svg" type="image/svg+xml">
   <style>
+/* Canonical theme and type tokens: homepage, blog, privacy and shared shell. */
+:root{
+    --site-background: 0 0% 100%;
+    --site-foreground: 222.2 84% 4.9%;
+    --site-card: 0 0% 100%;
+    --site-card-foreground: 222.2 84% 4.9%;
+    --site-popover: 0 0% 100%;
+    --site-popover-foreground: 222.2 84% 4.9%;
+    --site-primary: 221.2 83.2% 53.3%;
+    --site-primary-foreground: 210 40% 98%;
+    --site-secondary: 210 40% 96.1%;
+    --site-secondary-foreground: 222.2 47.4% 11.2%;
+    --site-muted: 210 40% 96.1%;
+    --site-muted-foreground: 215.4 16.3% 46.9%;
+    --site-accent: 210 40% 96.1%;
+    --site-accent-foreground: 222.2 47.4% 11.2%;
+    --site-destructive: 0 84.2% 60.2%;
+    --site-destructive-foreground: 210 40% 98%;
+    --site-border: 214.3 31.8% 91.4%;
+    --site-input: 214.3 31.8% 91.4%;
+    --site-ring: 221.2 83.2% 53.3%;
+    --site-radius: 0.5rem;
+  --site-font:"Giacomel Inter",system-ui,sans-serif;--site-text-sm:.875rem;--site-text-base:1rem;--site-text-lg:1.125rem;--site-text-title:clamp(2rem,4vw,3rem);--site-leading-base:1.5;--site-leading-copy:1.625;--site-leading-title:1.1;--site-bg:hsl(var(--site-background));--site-fg:hsl(var(--site-foreground));--site-muted:hsl(var(--site-muted-foreground));--site-line:hsl(var(--site-border));--site-soft:hsl(var(--site-secondary));--site-accent:hsl(var(--site-primary));--site-radius:8px;--site-width:87.5rem;--site-gutter:1.5rem;}
+.dark{
+    --site-background: 222.2 84% 4.9%;
+    --site-foreground: 210 40% 98%;
+    --site-card: 222.2 84% 4.9%;
+    --site-card-foreground: 210 40% 98%;
+    --site-popover: 222.2 84% 4.9%;
+    --site-popover-foreground: 210 40% 98%;
+    --site-primary: 217.2 91.2% 59.8%;
+    --site-primary-foreground: 222.2 47.4% 11.2%;
+    --site-secondary: 217.2 32.6% 17.5%;
+    --site-secondary-foreground: 210 40% 98%;
+    --site-muted: 217.2 32.6% 17.5%;
+    --site-muted-foreground: 215 20.2% 65.1%;
+    --site-accent: 217.2 32.6% 17.5%;
+    --site-accent-foreground: 210 40% 98%;
+    --site-destructive: 0 62.8% 30.6%;
+    --site-destructive-foreground: 210 40% 98%;
+    --site-border: 217.2 32.6% 17.5%;
+    --site-input: 217.2 32.6% 17.5%;
+    --site-ring: 224.3 76.3% 48%;
+  }
+
+html[data-site-profile=portfolio],html[data-site-profile=privacy]{--background:var(--site-background);--foreground:var(--site-foreground);--card:var(--site-card);--card-foreground:var(--site-card-foreground);--popover:var(--site-popover);--popover-foreground:var(--site-popover-foreground);--primary:var(--site-primary);--primary-foreground:var(--site-primary-foreground);--secondary:var(--site-secondary);--secondary-foreground:var(--site-secondary-foreground);--muted:var(--site-muted);--muted-foreground:var(--site-muted-foreground);--accent:var(--site-accent);--accent-foreground:var(--site-accent-foreground);--destructive:var(--site-destructive);--destructive-foreground:var(--site-destructive-foreground);--border:var(--site-border);--input:var(--site-input);--ring:var(--site-ring);--radius:var(--site-radius);}
+
+/* Scope the shared UI to .ag-game; artwork keeps its own identity. */
+.ag-game{--ag-bg:#fbf8f0;--ag-panel:#fff;--ag-ink:#233b38;--ag-muted:#4c625e;--ag-primary:#146e5c;--ag-on-primary:#fff;--ag-border:#bdc9c2;--ag-focus:#6841c4;--ag-danger:#a12135;--ag-radius:12px;color-scheme:light;color:var(--ag-ink);background:var(--ag-bg);font:16px/1.5 system-ui,sans-serif;min-height:100%;padding:clamp(12px,3vw,32px);box-sizing:border-box}
+.ag-game[data-ag-theme=dark]{--ag-bg:#151b30;--ag-panel:#22243e;--ag-ink:#f2dfb3;--ag-muted:#c0c3d2;--ag-primary:#edbb67;--ag-on-primary:#151b30;--ag-border:#7e8299;--ag-focus:#c5acff;--ag-danger:#ffb3bd;color-scheme:dark}
+.ag-game *{box-sizing:border-box}.ag-shell{max-width:1180px;margin-inline:auto}.ag-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.ag-title{font:750 clamp(1.3rem,3vw,2rem)/1.2 system-ui,sans-serif;margin:0}.ag-panel{background:var(--ag-panel);border:1px solid var(--ag-border);border-radius:20px;padding:clamp(16px,3vw,24px);margin-block:20px;box-shadow:0 6px 20px #0000000a}.ag-actions{display:flex;flex-wrap:wrap;gap:12px}.ag-button,.ag-game select{font:inherit;min-height:44px;border:1px solid var(--ag-border);border-radius:var(--ag-radius);padding:10px 16px;color:var(--ag-ink);background:var(--ag-panel)}.ag-button{cursor:pointer;touch-action:manipulation}.ag-button--primary{background:var(--ag-primary);border-color:var(--ag-primary);color:var(--ag-on-primary);font-weight:700}.ag-button--danger{color:var(--ag-danger);border-color:currentColor}.ag-button--quiet{background:transparent}.ag-button--comic{border:3px solid currentColor;box-shadow:3px 3px 0 var(--ag-ink)}.ag-button:hover{filter:brightness(.94)}.ag-button:active,.ag-pressed{transform:translateY(1px)}.ag-button:disabled{opacity:.6;cursor:default}.ag-game :focus-visible{outline:3px solid var(--ag-focus);outline-offset:3px}.ag-game input[type=checkbox]{width:24px;height:24px;accent-color:var(--ag-primary)}.ag-field{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;margin-block:12px}.ag-field select{max-width:60%;min-width:0}.ag-status{font-size:.875rem;color:var(--ag-muted)}.ag-dialog{color:var(--ag-ink);background:var(--ag-panel);border:2px solid var(--ag-border);border-radius:20px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:24px;overflow-y:auto}.ag-dialog::backdrop{background:#101729b8}.ag-dialog .ag-topbar{margin-bottom:20px}.ag-fullscreen,.ag-game:fullscreen{position:fixed;inset:0;z-index:10000;width:100%;height:100dvh;max-width:none;overflow:auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}.ag-touch{touch-action:none;user-select:none}.ag-game[data-ag-motion=reduced] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ag-game[data-ag-contrast=high]{--ag-border:var(--ag-ink);--ag-muted:var(--ag-ink)}
+@media(prefers-reduced-motion:reduce){.ag-game *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-contrast:more){.ag-game{--ag-border:var(--ag-ink);--ag-muted:var(--ag-ink)}}
+@media(forced-colors:active){.ag-button,.ag-panel,.ag-dialog{border:2px solid ButtonText}.ag-game :focus-visible{outline-color:Highlight}}
+@media(max-width:400px){.ag-dialog{padding:16px}.ag-field{gap:8px}.ag-game select{padding:8px}.ag-title{font-size:1.3rem}}
+
+.ag-settings-group{min-width:0;margin:18px 0;padding:12px 16px;border:1px solid var(--ag-border);border-radius:var(--ag-radius)}
+.ag-settings-group legend{padding:0 8px;font-weight:700;font-size:.9rem}.ag-settings-group .ag-field{margin-block:6px}
+.ag-dialog-header{position:sticky;top:-24px;background:var(--ag-panel);padding-block:12px;z-index:1}
+.ag-dialog-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ag-dialog .ag-status{line-height:1.5;max-width:60ch}.ag-dialog [hidden]{display:none!important}
+.ag-reset-confirm{padding:12px;border:1px solid var(--ag-danger);border-radius:var(--ag-radius)}.ag-reset-confirm .ag-button{margin:4px}
+.ag-field input:disabled{opacity:.5}.ag-field:has(input:disabled){color:var(--ag-muted)}
+@media(max-width:420px){.ag-dialog{padding:16px}.ag-dialog-header{top:-16px}.ag-settings-group{padding:8px 12px}.ag-field{gap:10px}.ag-field select{max-width:58%}.ag-dialog-footer>.ag-button{flex:1}}
+
+/* Equal columns are a layout contract, independent of text length or selection. */
+.ag-game{--ag-grid-gap:16px}
+.ag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ag-grid-gap);align-items:stretch}
+.ag-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ag-game .ag-equal-items{gap:var(--ag-grid-gap);align-items:stretch}
+.ag-game .ag-equal-items>*{box-sizing:border-box;min-width:0;width:100%;max-width:none;margin:0;align-self:stretch;transform:none!important;scale:none!important;rotate:none!important;translate:none!important}
+.ag-game .ag-panel,.ag-game .ag-settings-group{box-sizing:border-box;width:100%;min-width:0}
+.ag-game .ag-field{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--ag-grid-gap);width:100%;min-width:0}
+.ag-game .ag-field>span{min-width:0;overflow-wrap:anywhere}
+.ag-game .ag-field select,.ag-game .ag-field input:not([type=checkbox]){width:100%;max-width:none;min-width:0}
+.ag-game .ag-field input[type=checkbox]{justify-self:end}
+.ag-game .ag-dialog-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ag-grid-gap)}
+.ag-game .ag-dialog-footer>.ag-button{width:100%;min-width:0}
+.ag-game .ag-board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:1000px;gap:var(--ag-grid-gap)}
+@media(max-width:700px){.ag-grid,.ag-grid--3,.ag-game .ag-board-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* A single readable type scale for shared panels, controls and feedback. */
+.ag-game{--ag-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ag-type-body:1rem;--ag-type-label:.9375rem;--ag-type-caption:.875rem;--ag-type-title:clamp(1.375rem,2.2vw,1.75rem);font-family:var(--ag-font);font-size:var(--ag-type-body);line-height:1.5}
+.ag-game .ag-title{font-family:var(--ag-font);font-size:var(--ag-type-title);font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.ag-game .ag-dialog{font-family:var(--ag-font);font-size:var(--ag-type-body);line-height:1.5}
+.ag-game .ag-settings-group legend{font:650 var(--ag-type-label)/1.4 var(--ag-font);letter-spacing:.01em}
+.ag-game .ag-field{font:500 var(--ag-type-label)/1.45 var(--ag-font)}
+.ag-game .ag-dialog :is(select,input,button){font:500 var(--ag-type-body)/1.4 var(--ag-font);letter-spacing:normal;text-transform:none}
+.ag-game .ag-status{font:400 var(--ag-type-caption)/1.5 var(--ag-font);text-wrap:pretty}
+.ag-game .ag-kit-controls .ag-button{font:600 var(--ag-type-caption)/1.4 var(--ag-font)}
+.ag-game .ag-equal-items :is(.card,.case-entry) h3{font:650 1.125rem/1.35 var(--ag-font)}
+.ag-game .ag-equal-items :is(.card,.case-entry) p{font:400 var(--ag-type-caption)/1.5 var(--ag-font)}
+.ag-game .world strong,.ag-game .level-card strong{font:650 var(--ag-type-body)/1.35 var(--ag-font);white-space:normal;overflow-wrap:anywhere}
+.ag-game .world small,.ag-game .level-card small{font:400 var(--ag-type-caption)/1.5 var(--ag-font);white-space:normal;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.ag-game[data-ag-motion=system] :is(.ag-button,.ag-dialog){animation:none;transition:none;scroll-behavior:auto}}
+
+.ag-game.ag-kit-host{padding:0;font-family:system-ui,sans-serif;min-height:100dvh}
+.ag-kit-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ag-kit-controls .ag-button{font-size:14px;padding:8px 12px;min-height:44px;line-height:1.2;white-space:nowrap}
+.ag-kit-mount{display:contents}
+.ag-kit-host .ag-dialog{font-family:system-ui,sans-serif;text-align:left;box-shadow:0 16px 60px #0005}
+.ag-kit-host .ag-dialog h2{font-family:inherit;text-transform:none;color:var(--ag-ink);text-shadow:none;transform:none}
+.ag-kit-host[data-ag-theme=light]{--ink:#233b38;--gold:#146e5c;--dim:#4c625e;--navy:#fbf8f0;--panel:#fff;--line:#bdc9c2}
+.ag-kit-host[data-ag-theme=light] .tools>button,.ag-kit-host[data-ag-theme=light] .verbs>button{color:var(--ag-ink);background:var(--ag-panel);border-color:var(--ag-border)}
+.ag-kit-host[data-ag-motion=reduced] canvas{scroll-behavior:auto}
+@media(max-width:480px){.ag-kit-controls{gap:5px}.ag-kit-controls .ag-button{font-size:14px;padding:8px}.ag-kit-host .ag-dialog{max-height:calc(100dvh - 24px)}}
+
+/* Inherit Giacomel design system styles and theme variables */
 :root {
   --bg-gradient: linear-gradient(180deg, #bbf2f6 0%, #d8f3dc 65%, #95d5b2 100%);
   --primary: #ff6b6b;
@@ -15,78 +124,105 @@
   --card-bg: rgba(255, 255, 255, 0.94);
 }
 
-* {
-  box-sizing: border-box;
-  user-select: none;
-  -webkit-user-select: none;
+body.ag-game {
+  font-family: var(--ag-font, system-ui, sans-serif);
+  background: var(--ag-bg, #fbf8f0);
+  background-image: var(--bg-gradient);
+  min-height: 100vh;
   margin: 0;
-  padding: 0;
+  padding: clamp(12px, 3vw, 24px);
+  box-sizing: border-box;
+  color: var(--ag-ink, #233b38);
 }
 
-body {
-  font-family: 'Comfortaa', 'Nunito', 'Chalkboard SE', 'Comic Sans MS', cursive, system-ui, sans-serif;
-  background: var(--bg-gradient);
-  min-height: 100vh;
+body.ag-game[data-ag-theme=dark] {
+  --bg-gradient: linear-gradient(180deg, #0f172a 0%, #1e293b 65%, #111827 100%);
+  --card-bg: rgba(30, 41, 59, 0.92);
+  --dark: #f8fafc;
+}
+
+body.ag-game[data-ag-theme=dark] .prep-card {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+body.ag-game[data-ag-theme=dark] .prep-en {
+  color: #f8fafc;
+}
+
+body.ag-game[data-ag-theme=dark] .prep-it {
+  color: #94a3b8;
+}
+
+body.ag-game[data-ag-theme=dark] .speech-banner {
+  background: var(--card-bg);
+  border-color: #334155;
+}
+
+body.ag-game[data-ag-theme=dark] .prompt-en {
+  color: #e2e8f0;
+}
+
+body.ag-game[data-ag-theme=dark] .stage {
+  background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 70%, #020617 100%);
+  border-color: #334155;
+}
+
+body.ag-game * {
+  box-sizing: border-box;
+}
+
+.ag-shell {
+  max-width: 960px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  color: var(--dark);
-  padding: 12px;
-  overflow-x: hidden;
+  gap: 14px;
 }
 
-header {
-  text-align: center;
-  margin-bottom: 10px;
-  width: 100%;
-  max-width: 900px;
+.ag-topbar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.title-group h1 {
-  font-size: 1.8rem;
-  color: #ff5964;
-  text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0,0,0,0.08);
+.ag-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
-.title-group p {
-  font-size: 0.95rem;
-  color: #355070;
-  font-weight: bold;
-}
-
-.score-badge {
-  background: #fff;
-  padding: 8px 18px;
-  border-radius: 50px;
+.ag-kit-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: #e76f51;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  border: 3px solid var(--accent);
+  gap: 6px;
 }
 
+.ag-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  color: #e63946;
+  margin: 0;
+}
+
+/* Mode Navigation Tabs */
 .mode-bar {
   display: flex;
-  gap: 10px;
-  background: rgba(255,255,255,0.75);
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.7);
   padding: 6px;
   border-radius: 50px;
   box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-  margin-bottom: 12px;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+body[data-ag-theme=dark] .mode-bar {
+  background: rgba(30, 41, 59, 0.7);
 }
 
 .mode-btn {
@@ -97,8 +233,8 @@ header {
   border-radius: 40px;
   font-family: inherit;
   font-weight: 800;
-  font-size: 1rem;
-  color: #555;
+  font-size: 0.95rem;
+  color: inherit;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
@@ -107,15 +243,14 @@ header {
 }
 
 .mode-btn.active {
-  background: var(--purple);
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(157, 78, 221, 0.4);
-  transform: scale(1.05);
+  background: var(--ag-primary, #146e5c);
+  color: var(--ag-on-primary, #fff);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transform: scale(1.04);
 }
 
 .game-container {
   width: 100%;
-  max-width: 900px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -124,15 +259,15 @@ header {
 
 .speech-banner {
   width: 100%;
-  background: var(--card-bg);
   border-radius: 20px;
   padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-  border: 3px solid #fff;
+  border: 2px solid var(--ag-border, #bdc9c2);
   min-height: 70px;
+  background: var(--card-bg);
 }
 
 .prompt-content {
@@ -144,7 +279,6 @@ header {
 .prompt-en {
   font-size: 1.45rem;
   font-weight: 900;
-  color: #1d3557;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -153,7 +287,7 @@ header {
 .prompt-it {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #457b9d;
+  color: var(--ag-muted, #4c625e);
 }
 
 .highlight-word {
@@ -165,14 +299,19 @@ header {
   letter-spacing: 0.5px;
 }
 
+body[data-ag-theme=dark] .highlight-word {
+  background: #4c1d24;
+  color: #ff99a8;
+}
+
 .speaker-btns {
   display: flex;
   gap: 8px;
 }
 
 .sound-btn {
-  background: #f1faee;
-  border: 2px solid #a8dadc;
+  background: var(--ag-panel, #fff);
+  border: 2px solid var(--ag-border, #bdc9c2);
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -186,7 +325,6 @@ header {
 
 .sound-btn:hover {
   transform: scale(1.12);
-  background: #e0f2fe;
 }
 
 .stage {
@@ -196,8 +334,8 @@ header {
   border-radius: 28px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.8);
-  border: 4px solid #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border: 4px solid var(--ag-panel, #fff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,7 +417,6 @@ header {
   bottom: 215px;
   left: calc(50% - 60px);
   z-index: 25;
-  transform: scale(1);
 }
 
 .pos-in {
@@ -314,7 +451,6 @@ header {
   bottom: 60px;
   left: calc(50% + 115px);
   z-index: 15;
-  transform: scale(1);
 }
 
 .pos-between {
@@ -389,8 +525,8 @@ header {
 }
 
 .prep-card {
-  background: #fff;
-  border: 3px solid #e2e8f0;
+  background: var(--ag-panel, #fff);
+  border: 2px solid var(--ag-border, #e2e8f0);
   border-radius: 18px;
   padding: 12px 6px;
   text-align: center;
@@ -415,6 +551,11 @@ header {
   box-shadow: 0 8px 20px rgba(255, 89, 100, 0.25);
 }
 
+body[data-ag-theme=dark] .prep-card.selected {
+  background: #4c1d24;
+  border-color: #ff5964;
+}
+
 .prep-icon {
   font-size: 1.8rem;
 }
@@ -422,14 +563,13 @@ header {
 .prep-en {
   font-size: 1.05rem;
   font-weight: 900;
-  color: #1e293b;
   line-height: 1.1;
 }
 
 .prep-it {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--ag-muted, #64748b);
 }
 
 .feedback-banner {
@@ -471,8 +611,20 @@ header {
   z-index: 999;
 }
 
+.game-note {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ag-muted, #64748b);
+  margin-top: 14px;
+}
+
+.game-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 @media (max-width: 600px) {
-  .title-group h1 { font-size: 1.35rem; }
+  .ag-title { font-size: 1.2rem; }
   .prompt-en { font-size: 1.15rem; }
   .stage { height: 320px; }
   .controls-panel { grid-template-columns: repeat(3, 1fr); }
@@ -489,212 +641,219 @@ header {
 
 </style>
 </head>
-<body>
+<body class="ag-game">
 
   <canvas id="confetti-canvas"></canvas>
 
-  <header>
-    <div class="title-group">
-      <h1>🐱 Mimi & The Box 📦</h1>
-      <p>Impara le preposizioni di luogo! / Learn prepositions of place!</p>
-    </div>
-    <div class="score-badge" aria-label="Punteggio stelle">
-      <span>⭐</span>
-      <span id="star-count">0</span>
-    </div>
-  </header>
+  <div class="ag-shell">
+    <header class="ag-topbar">
+      <div class="ag-actions">
+        <a href="https://www.giacomel.info/" class="ag-button ag-button--quiet" aria-label="Torna a giacomel.info">← giacomel.info</a>
+        <h1 class="ag-title">🐱 Mimi &amp; The Box</h1>
+      </div>
+      <div class="ag-actions">
+        <span id="stars" class="ag-button ag-button--quiet" aria-label="Punteggio stelle">⭐ <strong id="star-count">0</strong></span>
+        <div id="game-controls" class="ag-kit-controls"></div>
+      </div>
+    </header>
 
-  <!-- Game Mode Tabs -->
-  <nav class="mode-bar" aria-label="Modalità di gioco">
-    <button class="mode-btn active" id="btn-mode-explore">
-      <span>🔍</span> 1. Esplora & Ascolta
-    </button>
-    <button class="mode-btn" id="btn-mode-quiz">
-      <span>❓</span> 2. Dov'è Mimi? (Quiz)
-    </button>
-    <button class="mode-btn" id="btn-mode-place">
-      <span>🎯</span> 3. Metti Mimi al posto!
-    </button>
-  </nav>
+    <!-- Game Mode Tabs -->
+    <nav class="mode-bar" aria-label="Modalità di gioco">
+      <button class="mode-btn active" id="btn-mode-explore">
+        <span>🔍</span> 1. Esplora & Ascolta
+      </button>
+      <button class="mode-btn" id="btn-mode-quiz">
+        <span>❓</span> 2. Dov'è Mimi? (Quiz)
+      </button>
+      <button class="mode-btn" id="btn-mode-place">
+        <span>🎯</span> 3. Metti Mimi al posto!
+      </button>
+    </nav>
 
-  <main class="game-container">
+    <main class="game-container">
 
-    <!-- Speech & Text Banner -->
-    <section class="speech-banner" aria-live="polite">
-      <div class="prompt-content">
-        <div class="prompt-en" id="text-en">
-          The cat is <span class="highlight-word" id="hl-word-en">ON</span> the box!
+      <!-- Speech & Text Banner -->
+      <section class="speech-banner ag-panel" aria-live="polite">
+        <div class="prompt-content">
+          <div class="prompt-en" id="text-en">
+            The cat is <span class="highlight-word" id="hl-word-en">ON</span> the box!
+          </div>
+          <div class="prompt-it" id="text-it">
+            Il gatto è <span class="highlight-word" id="hl-word-it">SOPRA</span> la scatola!
+          </div>
         </div>
-        <div class="prompt-it" id="text-it">
-          Il gatto è <span class="highlight-word" id="hl-word-it">SOPRA</span> la scatola!
+        <div class="speaker-btns">
+          <button class="sound-btn" id="btn-speak-en" title="Ascolta in Inglese" aria-label="Ascolta frase in inglese">
+            🇬🇧 🔊
+          </button>
+          <button class="sound-btn" id="btn-speak-it" title="Ascolta in Italiano" aria-label="Ascolta frase in italiano">
+            🇮🇹 🔊
+          </button>
         </div>
-      </div>
-      <div class="speaker-btns">
-        <button class="sound-btn" id="btn-speak-en" title="Ascolta in Inglese" aria-label="Ascolta frase in inglese">
-          🇬🇧 🔊
+      </section>
+
+      <!-- Main Stage Scene -->
+      <section class="stage" id="stage" aria-label="Scena del gioco">
+
+        <div class="feedback-banner" id="feedback">
+          <span id="feedback-icon">🌟</span>
+          <span id="feedback-text">BRAVISSIMO! GREAT JOB!</span>
+        </div>
+
+        <div class="floor">
+          <div class="floor-stripes"></div>
+        </div>
+        <div class="rug"></div>
+
+        <!-- Main Box (Magic Box) -->
+        <div class="box-center" id="box-main">
+          <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatola magica">
+            <defs>
+              <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffb703" />
+                <stop offset="100%" stop-color="#fb8500" />
+              </linearGradient>
+              <linearGradient id="boxInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6f4e37" />
+                <stop offset="100%" stop-color="#3d2b1f" />
+              </linearGradient>
+              <linearGradient id="boxFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fdc500" />
+                <stop offset="100%" stop-color="#e08e00" />
+              </linearGradient>
+            </defs>
+            <polygon points="20,40 140,40 120,60 40,60" fill="url(#boxInsideGrad)" />
+            <polygon points="20,40 0,25 35,28 40,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
+            <polygon points="140,40 160,25 125,28 120,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
+            <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxFrontGrad)" stroke="#d97706" stroke-width="3"/>
+            <path d="M 80,72 L 83,82 L 93,82 L 85,88 L 88,98 L 80,92 L 72,98 L 75,88 L 67,82 L 77,82 Z" fill="#ffffff" opacity="0.9" />
+            <rect x="45" y="104" width="70" height="18" rx="4" fill="#fff" opacity="0.85"/>
+            <text x="80" y="117" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">MAGIC BOX</text>
+          </svg>
+        </div>
+
+        <!-- Second Box (Used for 'between') -->
+        <div class="box-second" id="box-secondary">
+          <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seconda scatola">
+            <defs>
+              <linearGradient id="boxBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#48cae4" />
+                <stop offset="100%" stop-color="#0096c7" />
+              </linearGradient>
+            </defs>
+            <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxBlueGrad)" stroke="#023e8a" stroke-width="3"/>
+            <circle cx="80" cy="85" r="16" fill="#fff" opacity="0.8"/>
+            <text x="80" y="91" font-size="18" text-anchor="middle">🎁</text>
+          </svg>
+        </div>
+
+        <!-- Front rim cover to make the cat appear genuinely "IN" the box -->
+        <div class="box-rim-cover" id="box-rim">
+          <svg viewBox="0 0 160 95" style="width: 100%; height: 100%;" preserveAspectRatio="none">
+            <path d="M 20,0 L 140,0 L 140,95 L 20,95 Z" fill="#fb8500" opacity="0.97" />
+            <path d="M 80,32 L 83,42 L 93,42 L 85,48 L 88,58 L 80,52 L 72,58 L 75,48 L 67,42 L 77,42 Z" fill="#ffffff" opacity="0.9" />
+          </svg>
+        </div>
+
+        <!-- Target Hotspots for "Metti Mimi" mode -->
+        <div id="hotspots-container">
+          <button class="hotspot spot-on" title="ON" aria-label="Posizione sopra">ON</button>
+          <button class="hotspot spot-in" title="IN" aria-label="Posizione dentro">IN</button>
+          <button class="hotspot spot-under" title="UNDER" aria-label="Posizione sotto">UNDER</button>
+          <button class="hotspot spot-in-front-of" title="IN FRONT OF" aria-label="Posizione davanti">IN FRONT</button>
+          <button class="hotspot spot-behind" title="BEHIND" aria-label="Posizione dietro">BEHIND</button>
+          <button class="hotspot spot-next-to" title="NEXT TO" aria-label="Posizione accanto">NEXT TO</button>
+          <button class="hotspot spot-between" title="BETWEEN" aria-label="Posizione in mezzo">BETWEEN</button>
+        </div>
+
+        <!-- Mimi The Cat Character -->
+        <div class="mimi-cat pos-on" id="cat" role="button" tabindex="0" aria-label="Mimi il gattino">
+          <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
+            <path d="M 90,85 C 110,80 115,55 105,45 C 95,45 92,60 85,75 Z" fill="#ff9f1c"/>
+            <ellipse cx="60" cy="78" rx="35" ry="32" fill="#ff9f1c" />
+            <ellipse cx="60" cy="84" rx="22" ry="20" fill="#fff3b0" />
+            <circle cx="42" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
+            <circle cx="78" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
+            <polygon points="32,45 20,12 48,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
+            <polygon points="30,38 24,18 42,28" fill="#f4a261" />
+            <polygon points="88,45 100,12 72,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
+            <polygon points="90,38 96,18 78,28" fill="#f4a261" />
+            <circle cx="60" cy="46" r="32" fill="#ff9f1c" />
+            <circle cx="36" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
+            <circle cx="84" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
+            <ellipse cx="46" cy="42" rx="7" ry="9" fill="#2b2d42" />
+            <circle cx="44" cy="39" r="3" fill="#ffffff" />
+            <circle cx="48" cy="46" r="1.5" fill="#ffffff" />
+            <ellipse cx="74" cy="42" rx="7" ry="9" fill="#2b2d42" />
+            <circle cx="72" cy="39" r="3" fill="#ffffff" />
+            <circle cx="76" cy="46" r="1.5" fill="#ffffff" />
+            <polygon points="57,51 63,51 60,55" fill="#e76f51" />
+            <path d="M 54,57 Q 60,63 66,57" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+            <line x1="25" y1="48" x2="10" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+            <line x1="24" y1="54" x2="8" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+            <line x1="95" y1="48" x2="110" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+            <line x1="96" y1="54" x2="112" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+      </section>
+
+      <!-- Prepositions Grid / Choice Buttons -->
+      <section class="controls-panel" id="controls" aria-label="Pulsanti preposizioni">
+        <button class="prep-card selected" id="card-on">
+          <span class="prep-icon">🔼</span>
+          <span class="prep-en">ON</span>
+          <span class="prep-it">Sopra</span>
         </button>
-        <button class="sound-btn" id="btn-speak-it" title="Ascolta in Italiano" aria-label="Ascolta frase in italiano">
-          🇮🇹 🔊
+
+        <button class="prep-card" id="card-in">
+          <span class="prep-icon">📥</span>
+          <span class="prep-en">IN</span>
+          <span class="prep-it">Dentro</span>
         </button>
-      </div>
-    </section>
 
-    <!-- Main Stage Scene -->
-    <section class="stage" id="stage" aria-label="Scena del gioco">
+        <button class="prep-card" id="card-under">
+          <span class="prep-icon">🔽</span>
+          <span class="prep-en">UNDER</span>
+          <span class="prep-it">Sotto</span>
+        </button>
 
-      <div class="feedback-banner" id="feedback">
-        <span id="feedback-icon">🌟</span>
-        <span id="feedback-text">BRAVISSIMO! GREAT JOB!</span>
-      </div>
+        <button class="prep-card" id="card-in-front-of">
+          <span class="prep-icon">👀</span>
+          <span class="prep-en">IN FRONT OF</span>
+          <span class="prep-it">Davanti a</span>
+        </button>
 
-      <div class="floor">
-        <div class="floor-stripes"></div>
-      </div>
-      <div class="rug"></div>
+        <button class="prep-card" id="card-behind">
+          <span class="prep-icon">🙈</span>
+          <span class="prep-en">BEHIND</span>
+          <span class="prep-it">Dietro</span>
+        </button>
 
-      <!-- Main Box (Magic Box) -->
-      <div class="box-center" id="box-main">
-        <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatola magica">
-          <defs>
-            <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffb703" />
-              <stop offset="100%" stop-color="#fb8500" />
-            </linearGradient>
-            <linearGradient id="boxInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#6f4e37" />
-              <stop offset="100%" stop-color="#3d2b1f" />
-            </linearGradient>
-            <linearGradient id="boxFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fdc500" />
-              <stop offset="100%" stop-color="#e08e00" />
-            </linearGradient>
-          </defs>
-          <polygon points="20,40 140,40 120,60 40,60" fill="url(#boxInsideGrad)" />
-          <polygon points="20,40 0,25 35,28 40,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
-          <polygon points="140,40 160,25 125,28 120,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
-          <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxFrontGrad)" stroke="#d97706" stroke-width="3"/>
-          <path d="M 80,72 L 83,82 L 93,82 L 85,88 L 88,98 L 80,92 L 72,98 L 75,88 L 67,82 L 77,82 Z" fill="#ffffff" opacity="0.9" />
-          <rect x="45" y="104" width="70" height="18" rx="4" fill="#fff" opacity="0.85"/>
-          <text x="80" y="117" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">MAGIC BOX</text>
-        </svg>
-      </div>
+        <button class="prep-card" id="card-next-to">
+          <span class="prep-icon">👉</span>
+          <span class="prep-en">NEXT TO</span>
+          <span class="prep-it">Accanto a</span>
+        </button>
 
-      <!-- Second Box (Used for 'between') -->
-      <div class="box-second" id="box-secondary">
-        <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seconda scatola">
-          <defs>
-            <linearGradient id="boxBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#48cae4" />
-              <stop offset="100%" stop-color="#0096c7" />
-            </linearGradient>
-          </defs>
-          <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxBlueGrad)" stroke="#023e8a" stroke-width="3"/>
-          <circle cx="80" cy="85" r="16" fill="#fff" opacity="0.8"/>
-          <text x="80" y="91" font-size="18" text-anchor="middle">🎁</text>
-        </svg>
-      </div>
+        <button class="prep-card" id="card-between">
+          <span class="prep-icon">↔️</span>
+          <span class="prep-en">BETWEEN</span>
+          <span class="prep-it">Tra / In mezzo</span>
+        </button>
+      </section>
 
-      <!-- Front rim cover to make the cat appear genuinely "IN" the box -->
-      <div class="box-rim-cover" id="box-rim">
-        <svg viewBox="0 0 160 95" style="width: 100%; height: 100%;" preserveAspectRatio="none">
-          <path d="M 20,0 L 140,0 L 140,95 L 20,95 Z" fill="#fb8500" opacity="0.97" />
-          <path d="M 80,32 L 83,42 L 93,42 L 85,48 L 88,58 L 80,52 L 72,58 L 75,48 L 67,42 L 77,42 Z" fill="#ffffff" opacity="0.9" />
-        </svg>
-      </div>
+    </main>
 
-      <!-- Target Hotspots for "Metti Mimi" mode -->
-      <div id="hotspots-container">
-        <button class="hotspot spot-on" title="ON" aria-label="Posizione sopra">ON</button>
-        <button class="hotspot spot-in" title="IN" aria-label="Posizione dentro">IN</button>
-        <button class="hotspot spot-under" title="UNDER" aria-label="Posizione sotto">UNDER</button>
-        <button class="hotspot spot-in-front-of" title="IN FRONT OF" aria-label="Posizione davanti">IN FRONT</button>
-        <button class="hotspot spot-behind" title="BEHIND" aria-label="Posizione dietro">BEHIND</button>
-        <button class="hotspot spot-next-to" title="NEXT TO" aria-label="Posizione accanto">NEXT TO</button>
-        <button class="hotspot spot-between" title="BETWEEN" aria-label="Posizione in mezzo">BETWEEN</button>
-      </div>
-
-      <!-- Mimi The Cat Character -->
-      <div class="mimi-cat pos-on" id="cat" role="button" tabindex="0" aria-label="Mimi il gattino">
-        <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
-          <path d="M 90,85 C 110,80 115,55 105,45 C 95,45 92,60 85,75 Z" fill="#ff9f1c"/>
-          <ellipse cx="60" cy="78" rx="35" ry="32" fill="#ff9f1c" />
-          <ellipse cx="60" cy="84" rx="22" ry="20" fill="#fff3b0" />
-          <circle cx="42" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
-          <circle cx="78" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
-          <polygon points="32,45 20,12 48,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
-          <polygon points="30,38 24,18 42,28" fill="#f4a261" />
-          <polygon points="88,45 100,12 72,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
-          <polygon points="90,38 96,18 78,28" fill="#f4a261" />
-          <circle cx="60" cy="46" r="32" fill="#ff9f1c" />
-          <circle cx="36" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
-          <circle cx="84" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
-          <ellipse cx="46" cy="42" rx="7" ry="9" fill="#2b2d42" />
-          <circle cx="44" cy="39" r="3" fill="#ffffff" />
-          <circle cx="48" cy="46" r="1.5" fill="#ffffff" />
-          <ellipse cx="74" cy="42" rx="7" ry="9" fill="#2b2d42" />
-          <circle cx="72" cy="39" r="3" fill="#ffffff" />
-          <circle cx="76" cy="46" r="1.5" fill="#ffffff" />
-          <polygon points="57,51 63,51 60,55" fill="#e76f51" />
-          <path d="M 54,57 Q 60,63 66,57" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
-          <line x1="25" y1="48" x2="10" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
-          <line x1="24" y1="54" x2="8" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
-          <line x1="95" y1="48" x2="110" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
-          <line x1="96" y1="54" x2="112" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-
-    </section>
-
-    <!-- Prepositions Grid / Choice Buttons -->
-    <section class="controls-panel" id="controls" aria-label="Pulsanti preposizioni">
-      <button class="prep-card selected" id="card-on">
-        <span class="prep-icon">🔼</span>
-        <span class="prep-en">ON</span>
-        <span class="prep-it">Sopra</span>
-      </button>
-
-      <button class="prep-card" id="card-in">
-        <span class="prep-icon">📥</span>
-        <span class="prep-en">IN</span>
-        <span class="prep-it">Dentro</span>
-      </button>
-
-      <button class="prep-card" id="card-under">
-        <span class="prep-icon">🔽</span>
-        <span class="prep-en">UNDER</span>
-        <span class="prep-it">Sotto</span>
-      </button>
-
-      <button class="prep-card" id="card-in-front-of">
-        <span class="prep-icon">👀</span>
-        <span class="prep-en">IN FRONT OF</span>
-        <span class="prep-it">Davanti a</span>
-      </button>
-
-      <button class="prep-card" id="card-behind">
-        <span class="prep-icon">🙈</span>
-        <span class="prep-en">BEHIND</span>
-        <span class="prep-it">Dietro</span>
-      </button>
-
-      <button class="prep-card" id="card-next-to">
-        <span class="prep-icon">👉</span>
-        <span class="prep-en">NEXT TO</span>
-        <span class="prep-it">Accanto a</span>
-      </button>
-
-      <button class="prep-card" id="card-between">
-        <span class="prep-icon">↔️</span>
-        <span class="prep-en">BETWEEN</span>
-        <span class="prep-it">Tra / In mezzo</span>
-      </button>
-    </section>
-
-  </main>
+    <footer class="game-note">
+      <p>Mimi &amp; The Magic Box · Videogioco educativo per bambini · <a href="./privacy.html" class="quiet">Informativa Privacy</a></p>
+    </footer>
+  </div>
 
   <script>
-"use strict";(()=>{var l={on:{key:"on",posClass:"pos-on",icon:"\u{1F53C}",enWord:"ON",itWord:"SOPRA",enSentence:"The cat is ON the box!",itSentence:"Il gatto \xE8 SOPRA la scatola!",enPrompt:"Put Mimi ON the box!",itPrompt:"Metti Mimi SOPRA la scatola!"},in:{key:"in",posClass:"pos-in",icon:"\u{1F4E5}",enWord:"IN",itWord:"DENTRO",enSentence:"The cat is IN the box!",itSentence:"Il gatto \xE8 DENTRO la scatola!",enPrompt:"Put Mimi IN the box!",itPrompt:"Metti Mimi DENTRO la scatola!"},under:{key:"under",posClass:"pos-under",icon:"\u{1F53D}",enWord:"UNDER",itWord:"SOTTO",enSentence:"The cat is UNDER the box!",itSentence:"Il gatto \xE8 SOTTO la scatola!",enPrompt:"Put Mimi UNDER the box!",itPrompt:"Metti Mimi SOTTO la scatola!"},"in front of":{key:"in front of",posClass:"pos-in-front-of",icon:"\u{1F440}",enWord:"IN FRONT OF",itWord:"DAVANTI A",enSentence:"The cat is IN FRONT OF the box!",itSentence:"Il gatto \xE8 DAVANTI alla scatola!",enPrompt:"Put Mimi IN FRONT OF the box!",itPrompt:"Metti Mimi DAVANTI alla scatola!"},behind:{key:"behind",posClass:"pos-behind",icon:"\u{1F648}",enWord:"BEHIND",itWord:"DIETRO",enSentence:"The cat is BEHIND the box!",itSentence:"Il gatto \xE8 DIETRO la scatola!",enPrompt:"Put Mimi BEHIND the box!",itPrompt:"Metti Mimi DIETRO la scatola!"},"next to":{key:"next to",posClass:"pos-next-to",icon:"\u{1F449}",enWord:"NEXT TO",itWord:"ACCANTO A",enSentence:"The cat is NEXT TO the box!",itSentence:"Il gatto \xE8 ACCANTO alla scatola!",enPrompt:"Put Mimi NEXT TO the box!",itPrompt:"Metti Mimi ACCANTO alla scatola!"},between:{key:"between",posClass:"pos-between",icon:"\u2194\uFE0F",enWord:"BETWEEN",itWord:"IN MEZZO A",enSentence:"The cat is BETWEEN the boxes!",itSentence:"Il gatto \xE8 IN MEZZO alle scatole!",enPrompt:"Put Mimi BETWEEN the boxes!",itPrompt:"Metti Mimi IN MEZZO alle scatole!"}},p=Object.keys(l);function v(){return{mode:"explore",currentPrep:"on",targetPrep:null,stars:0}}function h(n){let t=n?p.filter(i=>i!==n):p,e=Math.floor(Math.random()*t.length);return t[e]??"on"}function u(n,t){return n.trim().toLowerCase()===t.trim().toLowerCase()}var x="mimi_preposizioni_save_v1";function y(){try{let n=localStorage.getItem(x);if(!n)return 0;let t=JSON.parse(n);return typeof t=="object"&&t!==null&&typeof t.stars=="number"?Math.max(0,Math.floor(t.stars)):0}catch{return 0}}function T(n){try{let t=JSON.stringify({version:1,stars:n});return localStorage.setItem(x,t),!0}catch{return!1}}var m=null;function f(){if(!m){let n=window.AudioContext||window.webkitAudioContext;m=new n}return m.state==="suspended"&&m.resume(),m}function E(){try{f()}catch{}}function c(n,t="sine",e=.2,i=.25){try{let o=f(),s=o.createOscillator(),a=o.createGain(),r=o.currentTime;s.type=t,s.frequency.setValueAtTime(n,r),a.gain.setValueAtTime(i,r),a.gain.exponentialRampToValueAtTime(.001,r+e),s.connect(a),a.connect(o.destination),s.start(r),s.stop(r+e)}catch{}}function P(){c(523.25,"triangle",.12,.2),setTimeout(()=>c(659.25,"triangle",.12,.2),100),setTimeout(()=>c(783.99,"triangle",.22,.22),200),setTimeout(()=>c(1046.5,"triangle",.4,.25),320)}function S(){c(260,"sawtooth",.2,.15),setTimeout(()=>c(196,"sawtooth",.3,.15),150)}function C(){c(880,"sine",.08,.18)}function b(){try{let n=f(),t=n.createOscillator(),e=n.createGain(),i=n.currentTime;t.type="triangle",t.frequency.setValueAtTime(450,i),t.frequency.linearRampToValueAtTime(820,i+.14),t.frequency.exponentialRampToValueAtTime(480,i+.34),e.gain.setValueAtTime(.01,i),e.gain.linearRampToValueAtTime(.25,i+.08),e.gain.exponentialRampToValueAtTime(.001,i+.36),t.connect(e),e.connect(n.destination),t.start(i),t.stop(i+.38)}catch{}}function d(n,t="en-US"){if("speechSynthesis"in window)try{window.speechSynthesis.cancel();let e=new SpeechSynthesisUtterance(n);e.lang=t,e.rate=.88,e.pitch=1.15;let o=window.speechSynthesis.getVoices().find(s=>s.lang.toLowerCase().startsWith(t.slice(0,2).toLowerCase()));o&&(e.voice=o),window.speechSynthesis.speak(e)}catch{}}var g=class{state=v();confettiParticles=[];confettiCanvas;confettiCtx;init(){this.state.stars=y(),this.setupElements(),this.setupConfetti(),this.setMode("explore"),this.updateStarsDisplay();let t=()=>{E(),window.removeEventListener("pointerdown",t)};window.addEventListener("pointerdown",t,{once:!0})}setupElements(){document.getElementById("btn-mode-explore")?.addEventListener("click",()=>this.setMode("explore")),document.getElementById("btn-mode-quiz")?.addEventListener("click",()=>this.setMode("quiz")),document.getElementById("btn-mode-place")?.addEventListener("click",()=>this.setMode("place")),document.getElementById("btn-speak-en")?.addEventListener("click",()=>this.speakCurrent(!0)),document.getElementById("btn-speak-it")?.addEventListener("click",()=>this.speakCurrent(!1)),document.getElementById("cat")?.addEventListener("click",()=>this.meowAndBounce()),p.forEach(e=>{let i="card-"+e.replace(/\s+/g,"-");document.getElementById(i)?.addEventListener("click",()=>this.handleCardClick(e)),document.querySelector(`.spot-${e.replace(/\s+/g,"-")}`)?.addEventListener("click",()=>this.handleHotspotClick(e))})}setMode(t){this.state.mode=t,document.querySelectorAll(".mode-btn").forEach(i=>i.classList.remove("active")),document.getElementById(`btn-mode-${t}`)?.classList.add("active");let e=document.getElementById("stage");t==="explore"?(e?.classList.remove("hotspots-active"),this.moveMimiTo(this.state.currentPrep),this.speakCurrent(!0)):t==="quiz"?(e?.classList.remove("hotspots-active"),this.startQuizRound()):t==="place"&&(e?.classList.add("hotspots-active"),this.startPlaceMission())}moveMimiTo(t){let e=document.getElementById("cat"),i=document.getElementById("box-secondary"),o=document.getElementById("box-rim");if(!e)return;p.forEach(a=>e.classList.remove(l[a].posClass));let s=l[t];e.classList.add(s.posClass),this.state.currentPrep=t,i&&(t==="between"?i.classList.add("visible"):i.classList.remove("visible")),o&&(o.style.display=t==="in"?"block":"none"),this.updateBanner(s),C()}updateBanner(t){let e=document.getElementById("hl-word-en"),i=document.getElementById("hl-word-it"),o=document.getElementById("text-en"),s=document.getElementById("text-it");e&&(e.textContent=t.enWord),i&&(i.textContent=t.itWord),o&&(o.innerHTML=`The cat is <span class="highlight-word">${t.enWord}</span> the box${t.key==="between"?"es":""}!`),s&&(s.innerHTML=`Il gatto \xE8 <span class="highlight-word">${t.itWord}</span> la scatola${t.key==="between"?"le":""}!`),document.querySelectorAll(".prep-card").forEach(r=>r.classList.remove("selected")),document.getElementById("card-"+t.key.replace(/\s+/g,"-"))?.classList.add("selected")}speakCurrent(t=!0){let e=l[this.state.currentPrep];t?d(e.enSentence,"en-US"):d(e.itSentence,"it-IT")}meowAndBounce(){b();let t=document.getElementById("cat");t&&(t.style.transform+=" scale(1.18) rotate(4deg)",setTimeout(()=>{t.style.transform=""},250))}startQuizRound(){this.state.targetPrep=h(this.state.targetPrep),this.moveMimiTo(this.state.targetPrep);let t=document.getElementById("text-en"),e=document.getElementById("text-it");t&&(t.innerHTML='Where is Mimi? <span class="highlight-word">???</span>'),e&&(e.innerHTML="Dov'\xE8 Mimi? Tocca la parola giusta! \u{1F43E}"),document.querySelectorAll(".prep-card").forEach(i=>i.classList.remove("selected")),d("Where is Mimi?","en-US")}startPlaceMission(){this.state.targetPrep=h(this.state.targetPrep);let t=l[this.state.targetPrep],e=document.getElementById("text-en"),i=document.getElementById("text-it");e&&(e.innerHTML=`Put Mimi <span class="highlight-word">${t.enWord}</span> the box!`),i&&(i.innerHTML=`Metti Mimi <span class="highlight-word">${t.itWord}</span> la scatola!`);let o=document.getElementById("box-secondary");o&&(this.state.targetPrep==="between"?o.classList.add("visible"):o.classList.remove("visible")),d(`Put Mimi ${t.enWord} the box!`,"en-US")}handleCardClick(t){this.state.mode==="explore"?(this.moveMimiTo(t),this.speakCurrent(!0)):this.state.mode==="quiz"?this.state.targetPrep&&u(t,this.state.targetPrep)?(this.giveReward(!0),setTimeout(()=>{this.state.mode==="quiz"&&this.startQuizRound()},1800)):this.giveReward(!1):this.state.mode==="place"&&this.handleHotspotClick(t)}handleHotspotClick(t){this.state.mode==="place"&&(this.state.targetPrep&&u(t,this.state.targetPrep)?(this.moveMimiTo(t),this.giveReward(!0),setTimeout(()=>{this.state.mode==="place"&&this.startPlaceMission()},2e3)):this.giveReward(!1))}giveReward(t){let e=document.getElementById("feedback"),i=document.getElementById("feedback-text"),o=document.getElementById("feedback-icon");!e||!i||!o||(t?(this.state.stars+=1,T(this.state.stars),this.updateStarsDisplay(),P(),this.launchConfetti(),e.classList.remove("wrong"),e.classList.add("show"),o.textContent="\u{1F31F}",i.textContent="BRAVISSIMO! GREAT JOB! \u2B50",d("Great job! Bravissimo!","en-US"),setTimeout(()=>e.classList.remove("show"),1500)):(S(),e.classList.add("wrong"),e.classList.add("show"),o.textContent="\u{1F4A1}",i.textContent="RIPROVA! TRY AGAIN!",setTimeout(()=>e.classList.remove("show"),1200)))}updateStarsDisplay(){let t=document.getElementById("star-count");t&&(t.textContent=String(this.state.stars))}setupConfetti(){this.confettiCanvas=document.getElementById("confetti-canvas"),this.confettiCtx=this.confettiCanvas.getContext("2d");let t=()=>{this.confettiCanvas.width=window.innerWidth,this.confettiCanvas.height=window.innerHeight};window.addEventListener("resize",t),t();let e=()=>{this.updateConfetti(),requestAnimationFrame(e)};e()}launchConfetti(){let t=["#ff5964","#ffd166","#06d6a0","#118ab2","#9d4edd","#ff9f1c"];for(let e=0;e<70;e++)this.confettiParticles.push({x:this.confettiCanvas.width/2+(Math.random()*200-100),y:this.confettiCanvas.height*.45,vx:(Math.random()-.5)*16,vy:(Math.random()-.9)*14,size:Math.random()*9+6,color:t[Math.floor(Math.random()*t.length)]??"#ffd166",rotation:Math.random()*360,rotSpeed:(Math.random()-.5)*12,alpha:1})}updateConfetti(){this.confettiCtx.clearRect(0,0,this.confettiCanvas.width,this.confettiCanvas.height);for(let t=this.confettiParticles.length-1;t>=0;t--){let e=this.confettiParticles[t];e&&(e.x+=e.vx,e.y+=e.vy,e.vy+=.4,e.rotation+=e.rotSpeed,e.alpha-=.015,this.confettiCtx.save(),this.confettiCtx.translate(e.x,e.y),this.confettiCtx.rotate(e.rotation*Math.PI/180),this.confettiCtx.fillStyle=e.color,this.confettiCtx.globalAlpha=Math.max(0,e.alpha),this.confettiCtx.fillRect(-e.size/2,-e.size/2,e.size,e.size),this.confettiCtx.restore(),(e.alpha<=0||e.y>this.confettiCanvas.height)&&this.confettiParticles.splice(t,1))}}};window.addEventListener("DOMContentLoaded",()=>{new g().init()});})();
+"use strict";(()=>{var L={on:{key:"on",posClass:"pos-on",icon:"\u{1F53C}",enWord:"ON",itWord:"SOPRA",enSentence:"The cat is ON the box!",itSentence:"Il gatto \xE8 SOPRA la scatola!",enPrompt:"Put Mimi ON the box!",itPrompt:"Metti Mimi SOPRA la scatola!"},in:{key:"in",posClass:"pos-in",icon:"\u{1F4E5}",enWord:"IN",itWord:"DENTRO",enSentence:"The cat is IN the box!",itSentence:"Il gatto \xE8 DENTRO la scatola!",enPrompt:"Put Mimi IN the box!",itPrompt:"Metti Mimi DENTRO la scatola!"},under:{key:"under",posClass:"pos-under",icon:"\u{1F53D}",enWord:"UNDER",itWord:"SOTTO",enSentence:"The cat is UNDER the box!",itSentence:"Il gatto \xE8 SOTTO la scatola!",enPrompt:"Put Mimi UNDER the box!",itPrompt:"Metti Mimi SOTTO la scatola!"},"in front of":{key:"in front of",posClass:"pos-in-front-of",icon:"\u{1F440}",enWord:"IN FRONT OF",itWord:"DAVANTI A",enSentence:"The cat is IN FRONT OF the box!",itSentence:"Il gatto \xE8 DAVANTI alla scatola!",enPrompt:"Put Mimi IN FRONT OF the box!",itPrompt:"Metti Mimi DAVANTI alla scatola!"},behind:{key:"behind",posClass:"pos-behind",icon:"\u{1F648}",enWord:"BEHIND",itWord:"DIETRO",enSentence:"The cat is BEHIND the box!",itSentence:"Il gatto \xE8 DIETRO la scatola!",enPrompt:"Put Mimi BEHIND the box!",itPrompt:"Metti Mimi DIETRO la scatola!"},"next to":{key:"next to",posClass:"pos-next-to",icon:"\u{1F449}",enWord:"NEXT TO",itWord:"ACCANTO A",enSentence:"The cat is NEXT TO the box!",itSentence:"Il gatto \xE8 ACCANTO alla scatola!",enPrompt:"Put Mimi NEXT TO the box!",itPrompt:"Metti Mimi ACCANTO alla scatola!"},between:{key:"between",posClass:"pos-between",icon:"\u2194\uFE0F",enWord:"BETWEEN",itWord:"IN MEZZO A",enSentence:"The cat is BETWEEN the boxes!",itSentence:"Il gatto \xE8 IN MEZZO alle scatole!",enPrompt:"Put Mimi BETWEEN the boxes!",itPrompt:"Metti Mimi IN MEZZO alle scatole!"}},G=Object.keys(L);function dt(){return{mode:"explore",currentPrep:"on",targetPrep:null,stars:0}}function X(o){let t=o?G.filter(s=>s!==o):G,e=Math.floor(Math.random()*t.length);return t[e]??"on"}function tt(o,t){return o.trim().toLowerCase()===t.trim().toLowerCase()}var ut="mimi_preposizioni_save_v1";function ft(){try{let o=localStorage.getItem(ut);if(!o)return 0;let t=JSON.parse(o);return typeof t=="object"&&t!==null&&typeof t.stars=="number"?Math.max(0,Math.floor(t.stars)):0}catch{return 0}}function pt(o){try{let t=JSON.stringify({version:1,stars:o});return localStorage.setItem(ut,t),!0}catch{return!1}}var B=null,k=!0,mt=!0;function gt({sound:o,voice:t}){k=o,mt=t}function et(){if(!B){let o=window.AudioContext||window.webkitAudioContext;B=new o}return B.state==="suspended"&&B.resume(),B}function yt(){try{et()}catch{}}function bt(){if("speechSynthesis"in window)try{window.speechSynthesis.cancel()}catch{}}function T(o,t="sine",e=.2,s=.25){if(k)try{let i=et(),n=i.createOscillator(),c=i.createGain(),r=i.currentTime;n.type=t,n.frequency.setValueAtTime(o,r),c.gain.setValueAtTime(s,r),c.gain.exponentialRampToValueAtTime(.001,r+e),n.connect(c),c.connect(i.destination),n.start(r),n.stop(r+e)}catch{}}function vt(){k&&(T(523.25,"triangle",.12,.2),setTimeout(()=>T(659.25,"triangle",.12,.2),100),setTimeout(()=>T(783.99,"triangle",.22,.22),200),setTimeout(()=>T(1046.5,"triangle",.4,.25),320))}function wt(){k&&(T(260,"sawtooth",.2,.15),setTimeout(()=>T(196,"sawtooth",.3,.15),150))}function Et(){k&&T(880,"sine",.08,.18)}function xt(){if(k)try{let o=et(),t=o.createOscillator(),e=o.createGain(),s=o.currentTime;t.type="triangle",t.frequency.setValueAtTime(450,s),t.frequency.linearRampToValueAtTime(820,s+.14),t.frequency.exponentialRampToValueAtTime(480,s+.34),e.gain.setValueAtTime(.01,s),e.gain.linearRampToValueAtTime(.25,s+.08),e.gain.exponentialRampToValueAtTime(.001,s+.36),t.connect(e),e.connect(o.destination),t.start(s),t.stop(s+.38)}catch{}}function M(o,t="en-US"){if(!(!mt||!("speechSynthesis"in window)))try{window.speechSynthesis.cancel();let e=new SpeechSynthesisUtterance(o);e.lang=t,e.rate=.88,e.pitch=1.15;let i=window.speechSynthesis.getVoices().find(n=>n.lang.toLowerCase().startsWith(t.slice(0,2).toLowerCase()));i&&(e.voice=i),window.speechSynthesis.speak(e)}catch{}}var x=o=>structuredClone(o),St=o=>typeof o=="string"&&/^[a-z0-9][a-z0-9_-]*$/i.test(o),$=class{#s;#e;#i;#t;#n;#a;#h;#o=!1;#c=!1;#l=!1;constructor({gameId:t,slot:e="save",version:s=1,defaults:i,validate:n,migrations:c={},legacy:r=[],storage:a=()=>globalThis.localStorage,onError:l=(u,d)=>console.warn(`Storage ${d}:`,u)}){if(!St(t)||!St(e)||!Number.isSafeInteger(s)||s<1)throw new TypeError("Invalid gameId, slot or version");if(typeof i!="function"||typeof n!="function")throw new TypeError("defaults and validate must be functions");this.key=`ag-games:${t}:${e}:v${s}`,this.version=s,this.#i=i,this.#e=n,this.#s=typeof a=="function"?a:()=>a,this.#n=c,this.#a=r,this.#h=l,this.#t=this.#r(),this.status="empty"}#r(){let t=this.#i();if(!this.#e(t))throw new TypeError("Invalid defaults");return x(t)}#d(t){if(!t||!Number.isSafeInteger(t.version)||t.version<1)throw new TypeError("Missing storage version");if(t.version>this.version)throw this.#o=!0,this.status="future",new RangeError("Future save version: refusing to overwrite");let{version:e,data:s}=t;for(;e<this.version;){let i=this.#n[e];if(typeof i!="function")throw new TypeError(`Missing migration ${e}`);s=i(x(s)),e+=1}if(!this.#e(s))throw new TypeError("Invalid saved data");return x(s)}load(){if(this.#l)return x(this.#t);this.#c=!0,this.#o=!1;let t,e;try{t=this.#s(),e=t.getItem(this.key)}catch(s){return this.status="memory",this.#h(s,"read"),x(this.#t)}if(e!==null){try{this.#t=this.#d(JSON.parse(e)),this.status="persistent"}catch(s){this.#o||(this.status="invalid"),this.#h(s,"decode"),this.#t=this.#r()}return x(this.#t)}for(let s of this.#a)try{let i=t.getItem(s.key);if(i===null)continue;let n=this.#d(s.decode(s.parse?s.parse(i):JSON.parse(i)));return this.save(n),x(this.#t)}catch(i){if(this.#h(i,`migrate:${s.key}`),this.#o)return this.#r()}return this.#t=this.#r(),this.status="empty",x(this.#t)}save(t){if(this.#c||this.load(),this.#o)throw new RangeError("Future save version: refusing to overwrite");if(!this.#e(t))throw new TypeError("Invalid data: save rejected");let e=JSON.stringify({version:this.version,data:t}),s=JSON.parse(e).data;if(!this.#e(s))throw new TypeError("Data does not survive JSON encoding");this.#t=x(s);try{return this.#s().setItem(this.key,e),this.status="persistent",this.#l=!1,!0}catch(i){return this.status="memory",this.#l=!0,this.#h(i,"write"),!1}}reset(){let t=this.#r();return this.save(t),t}},A=Object.freeze({language:"it",theme:"system",motion:"system",contrast:"normal",muted:!1,effects:!0,music:!0,voice:!0,difficulty:"normal"}),I=class{#s;#e;#i=new Set;#t;constructor({gameId:t,difficulties:e=["normal"],languages:s=["it","en"],defaults:i={},...n}){let c={...A,...i},r={language:s,theme:["system","light","dark"],motion:["system","reduced"],contrast:["normal","high"],difficulty:e};this.#t=a=>a!==null&&typeof a=="object"&&!Array.isArray(a)&&Object.keys(a).length===Object.keys(c).length&&Object.keys(c).every(l=>Object.hasOwn(a,l)&&(r[l]?r[l].includes(a[l]):typeof a[l]=="boolean")),this.#s=new $({...n,gameId:t,slot:"settings",version:1,defaults:()=>({...c}),validate:this.#t}),this.#e=Object.freeze(this.#s.load())}get status(){return this.#s.status}getSnapshot=()=>this.#e;subscribe=t=>(this.#i.add(t),()=>this.#i.delete(t));#n(t){if(Object.keys(t).every(e=>t[e]===this.#e[e]))return this.#e;this.#e=Object.freeze(t);for(let e of[...this.#i])e();return this.#e}update(t){if(!t||typeof t!="object"||Array.isArray(t))throw new TypeError("Invalid settings patch");let e={...this.#e,...t};if(!this.#t(e))throw new TypeError("Unknown setting or invalid value");return this.#s.save(e),this.#n(e)}reload(){return this.#n(this.#s.load())}reset(){return this.#n(this.#s.reset())}};var O=class{#s;#e;#i;constructor(t,{language:e="it",fallback:s="it"}={}){if(!Object.hasOwn(t,s))throw new TypeError("Missing fallback catalog");this.#s=t,this.#i=s,this.setLanguage(e)}get language(){return this.#e}setLanguage(t){if(!Object.hasOwn(this.#s,t))throw new RangeError(`Unknown language: ${t}`);this.#e=t}t(t,e={}){let s=this.#s[this.#e],i=this.#s[this.#i],n=Object.hasOwn(s,t)?s[t]:Object.hasOwn(i,t)?i[t]:t;if(typeof n!="string")throw new TypeError(`Translation must be text: ${t}`);return n.replace(/\{(\w+)\}/g,(c,r)=>Object.hasOwn(e,r)?String(e[r]):c)}},R=Object.freeze({it:{settingsHint:"Le modifiche si applicano subito. I progressi della partita restano conservati.",displayGroup:"Lingua e aspetto",audioGroup:"Audio",playGroup:"Partita",accessibilityGroup:"Accessibilit\xE0",done:"Fatto",cancel:"Annulla",confirmReset:"Ripristina",settingsError:"Modifica non riuscita. Riprova.",exitFullscreen:"Esci da schermo intero",settings:"Impostazioni",close:"Chiudi",language:"Lingua",theme:"Aspetto",system:"Sistema",light:"Chiaro",dark:"Scuro",motion:"Animazioni",reduced:"Ridotte",contrast:"Contrasto",normal:"Normale",high:"Aumentato",muted:"Disattiva tutto l\u2019audio",effects:"Effetti sonori",music:"Musica",voice:"Voce",difficulty:"Difficolt\xE0",reset:"Ripristina preferenze",resetAsk:"Ripristinare le preferenze? I progressi restano conservati.",fullscreen:"Schermo intero",help:"Aiuto",saved:"Preferenze salvate su questo dispositivo.",empty:"Le preferenze saranno salvate alla prima modifica.",memory:"Salvataggio non disponibile: preferenze mantenute per questa sessione.",future:"Preferenze di una versione pi\xF9 recente: aggiornamento necessario.",invalid:"Preferenze non valide: applicati i valori iniziali.",easy:"Guidata",challenge:"Sfida"},en:{settingsHint:"Changes apply immediately. Your game progress is preserved.",displayGroup:"Language and appearance",audioGroup:"Audio",playGroup:"Game",accessibilityGroup:"Accessibility",done:"Done",cancel:"Cancel",confirmReset:"Reset",settingsError:"Could not apply the change. Try again.",exitFullscreen:"Exit fullscreen",settings:"Settings",close:"Close",language:"Language",theme:"Appearance",system:"System",light:"Light",dark:"Dark",motion:"Motion",reduced:"Reduced",contrast:"Contrast",normal:"Normal",high:"High",muted:"Mute all audio",effects:"Sound effects",music:"Music",voice:"Voice",difficulty:"Difficulty",reset:"Reset preferences",resetAsk:"Reset preferences? Your progress will be preserved.",fullscreen:"Fullscreen",help:"Help",saved:"Preferences saved on this device.",empty:"Preferences will be saved on the first change.",memory:"Storage unavailable: preferences are kept for this session.",future:"Preferences belong to a newer version: an update is required.",invalid:"Invalid preferences: initial values restored.",easy:"Guided",challenge:"Challenge"}});var Pt=Object.freeze({ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",Space:"jump",ArrowUp:"jump",KeyW:"jump",ShiftLeft:"run",ShiftRight:"run",Escape:"pause",Enter:"confirm"}),Ct=Object.freeze({left:{axis:0,direction:-1,buttons:[14]},right:{axis:0,direction:1,buttons:[15]},jump:{buttons:[0]},confirm:{buttons:[0]},run:{buttons:[1,7]},pause:{buttons:[9]}}),D=class{#s;#e;#i;#t=new Map;#n=[];#a=new Set;#h;#o;#c=!0;constructor({target:t=globalThis.window,document:e=globalThis.document,navigator:s=globalThis.navigator,keys:i=Pt,gamepad:n=Ct,deadzone:c=.35}={}){if(!(c>=0&&c<1))throw new RangeError("Invalid gamepad deadzone");this.#h=e,this.#o=s,this.#s={...i},this.#e=n,this.#i=c;for(let r of new Set([...Object.values(i),...Object.keys(n)]))this.#t.set(r,new Set);this.#l(t,"keydown",r=>{let a=this.#s[r.code];!this.#c||!a||r.ctrlKey||r.metaKey||r.altKey||r.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),dialog[open]')||(r.preventDefault(),this.#r(a,`key:${r.code}`,!0))}),this.#l(t,"keyup",r=>{let a=this.#s[r.code];a&&this.#r(a,`key:${r.code}`,!1)}),this.#l(t,"blur",()=>this.clear()),this.#l(e,"visibilitychange",()=>{e.hidden&&this.clear()})}#l(t,e,s){t.addEventListener(e,s),this.#n.push(()=>t.removeEventListener(e,s))}#r(t,e,s){let i=this.#t.get(t);if(!i)throw new RangeError(`Unknown action: ${t}`);s?i.add(e):i.delete(e)}bindButton(t,e){if(!this.#t.has(e))throw new RangeError(`Unknown action: ${e}`);let s=new Set,i=a=>{s.delete(a.pointerId)&&(this.#r(e,`pointer:${a.pointerId}`,!1),t.classList.toggle("ag-pressed",s.size>0))},n=a=>{!this.#c||t.disabled||a.pointerType==="mouse"&&a.button!==0||(a.preventDefault(),s.add(a.pointerId),this.#r(e,`pointer:${a.pointerId}`,!0),t.setPointerCapture&&a.isTrusted&&t.setPointerCapture(a.pointerId),t.classList.add("ag-pressed"))};t.addEventListener("pointerdown",n);for(let a of["pointerup","pointercancel","lostpointercapture"])t.addEventListener(a,i);let c={element:t,pointers:s};this.#a.add(c);let r=()=>{t.removeEventListener("pointerdown",n);for(let a of["pointerup","pointercancel","lostpointercapture"])t.removeEventListener(a,i);for(let a of s)this.#r(e,`pointer:${a}`,!1);s.clear(),t.classList.remove("ag-pressed"),this.#a.delete(c)};return this.#n.push(r),r}get enabled(){return this.#c}setEnabled(t){this.#c=!!t,t||this.clear()}clear(){for(let t of this.#t.values())t.clear();for(let t of this.#a)t.pointers.clear(),t.element.classList.remove("ag-pressed")}poll(){let t=Object.fromEntries([...this.#t].map(([s,i])=>[s,this.#c&&i.size>0]));if(!this.#c||this.#h.hidden)return Object.freeze(Object.fromEntries(Object.keys(t).map(s=>[s,!1])));let e=this.#o?.getGamepads?.()??[];for(let s of e)if(!(!s||s.connected===!1))for(let[i,n]of Object.entries(this.#e))((n.axis===void 0?0:(s.axes?.[n.axis]??0)*n.direction)>this.#i||n.buttons?.some(r=>s.buttons?.[r]?.pressed))&&(t[i]=!0);return Object.freeze(t)}dispose(){this.clear();for(let t of this.#n.splice(0))t();this.#c=!1}};var j=class{#s;#e;#i;#t=new Map;#n=new Map;#a;#h;#o=!1;#c=!1;#l=!1;#r={muted:!1,effects:!0,music:!0,voice:!0};#d;constructor({contextFactory:t=()=>new(globalThis.AudioContext||globalThis.webkitAudioContext),speech:e=globalThis.speechSynthesis,Utterance:s=globalThis.SpeechSynthesisUtterance,onError:i=n=>console.warn("Audio:",n)}={}){this.#s=t,this.#a=e,this.#h=s,this.#d=i}async unlock(){if(this.#l)throw new Error("Audio manager disposed");this.#c=!0;try{if(this.#e??=this.#s(),!this.#i){this.#i=this.#e.createGain(),this.#i.connect(this.#e.destination);for(let t of["effects","music","voice"]){let e=this.#e.createGain();e.connect(this.#i),this.#t.set(t,e)}}return this.#e.state==="suspended"&&await this.#e.resume(),this.setPreferences(this.#r),!0}catch(t){return this.#d(t),!1}}#f(t){return!this.#l&&this.#c&&!this.#r.muted&&this.#r[t]}setPreferences(t){this.#r={...this.#r,...Object.fromEntries(["muted","effects","music","voice"].filter(e=>typeof t[e]=="boolean").map(e=>[e,t[e]]))},this.#i&&this.#i.gain.setValueAtTime(this.#r.muted?0:1,this.#e.currentTime);for(let[e,s]of this.#t)s.gain.setValueAtTime(this.#r[e]?1:0,this.#e.currentTime);for(let[e,s]of[...this.#n])this.#f(s)||(e.stop(),this.#n.delete(e));!this.#f("voice")&&this.#o&&(this.#a.cancel(),this.#o=!1)}tone({frequencies:t=[440],channel:e="effects",duration:s=.15,spacing:i=.07,volume:n=.05,wave:c="sine"}={}){if(!["effects","music","voice"].includes(e)||!Array.isArray(t)||!t.length||t.some(r=>!Number.isFinite(r)||r<=0||r>2e4)||!Number.isFinite(s)||s<=0||!Number.isFinite(i)||i<0||!Number.isFinite(n)||n<0||n>1||!["sine","square","sawtooth","triangle"].includes(c))throw new TypeError("Invalid tone");return!this.#f(e)||!this.#e||this.#e.state!=="running"?!1:(t.forEach((r,a)=>{let l=this.#e,u=l.createOscillator(),d=l.createGain(),h=l.currentTime+a*i;u.type=c,u.frequency.setValueAtTime(r,h),d.gain.setValueAtTime(0,h),d.gain.linearRampToValueAtTime(n,h+Math.min(.01,s/2)),d.gain.linearRampToValueAtTime(0,h+s),u.connect(d),d.connect(this.#t.get(e)),this.#n.set(u,e),u.onended=()=>{this.#n.delete(u),u.disconnect(),d.disconnect()},u.start(h),u.stop(h+s)}),!0)}speak(t,{language:e="it-IT",rate:s=1}={}){if(!this.#f("voice")||!this.#a||!this.#h)return!1;if(typeof t!="string"||!Number.isFinite(s)||s<.1||s>10)throw new TypeError("Invalid speech");this.#o&&this.#a.cancel();let i=new this.#h(t);return i.lang=e,i.rate=s,this.#o=!0,i.onend=()=>{this.#o=!1},i.onerror=n=>{this.#o=!1,this.#d(new Error(`Speech: ${n.error}`))},this.#a.speak(i),!0}stop(){for(let t of this.#n.keys())t.stop();this.#n.clear(),this.#o&&this.#a.cancel(),this.#o=!1}async dispose(){this.#l=!0,this.stop(),this.#e&&this.#e.state!=="closed"&&await this.#e.close()}};var z=class{#s;#e;#i=new Set;#t;#n=!1;#a;#h=t=>{for(let e of[this.#e.documentElement,this.#e.body])e?.classList?.toggle("ag-fullscreen-active",t),e?.classList?.toggle("fullscreen-mode",t)};#o=()=>{this.#h(this.active);for(let t of[...this.#i])t(this.active)};constructor(t,{document:e=t.ownerDocument,onError:s=()=>{}}={}){this.#s=t,this.#e=e,this.#a=s,e.addEventListener("fullscreenchange",this.#o)}get active(){return this.#e.fullscreenElement===this.#s||this.#s.classList.contains("ag-fullscreen")}subscribe(t){return this.#i.add(t),()=>this.#i.delete(t)}toggle(){return this.#n?Promise.reject(new Error("Fullscreen controller disposed")):this.#t?this.#t:(this.#t=this.#c().finally(()=>{this.#t=null}),this.#t)}async#c(){if(this.active)return this.#e.fullscreenElement===this.#s&&await this.#e.exitFullscreen(),this.#s.classList.remove("ag-fullscreen"),this.#o(),!1;try{if(typeof this.#s.requestFullscreen!="function")throw new Error("Fullscreen API unavailable");await this.#s.requestFullscreen()}catch(t){this.#a(t),this.#n||this.#s.classList.add("ag-fullscreen")}return this.#n&&this.#e.fullscreenElement===this.#s&&await this.#e.exitFullscreen(),this.#o(),this.active}async dispose(){this.#n=!0,this.#e.removeEventListener("fullscreenchange",this.#o),this.#t&&await this.#t,this.#s.classList.remove("ag-fullscreen"),this.#e.fullscreenElement===this.#s&&await this.#e.exitFullscreen(),this.#h(!1),this.#i.clear()}};var F=class{#s;#e;#i;#t;#n;constructor(t,e,{matchMedia:s=i=>globalThis.matchMedia(i)}={}){this.#s=t,this.#e=e,this.#i=s("(prefers-color-scheme: dark)"),this.#n=Object.fromEntries(["data-ag-theme","data-ag-motion","data-ag-contrast","lang"].map(i=>[i,t.getAttribute(i)])),this.#i.addEventListener("change",this.#a),this.#t=e.subscribe(this.#a),this.#a()}#a=()=>{let t=this.#e.getSnapshot();this.#s.dataset.agTheme=t.theme==="system"?this.#i.matches?"dark":"light":t.theme,this.#s.dataset.agMotion=t.motion,this.#s.dataset.agContrast=t.contrast,this.#s.lang=t.language};dispose(){this.#t(),this.#i.removeEventListener("change",this.#a);for(let[t,e]of Object.entries(this.#n))e===null?this.#s.removeAttribute(t):this.#s.setAttribute(t,e)}},Lt=0,U=class{#s;#e;#i;#t;#n=[];#a=[];#h;#o;#c;#l;#r;#d;#f;#u;#m=!1;constructor(t,e,{i18n:s=new O(R),channels:i=["effects","music","voice"],difficulties:n=[{value:"normal",label:"normal"}],languages:c=[{value:"it",text:"Italiano"},{value:"en",text:"English"}],confirmReset:r,onError:a=l=>console.warn("Settings:",l)}={}){if(i.some(f=>!["effects","music","voice"].includes(f)))throw new TypeError("Unknown audio channel");this.#s=t,this.#e=e,this.#i=s,this.#f=r,this.#d=a;let l=t.ownerDocument,u=`ag-settings-${++Lt}`,d=(f,m)=>{let y=l.createElement(f);return m&&(y.className=m),y},h=(f,m)=>(this.#a.push({element:f,key:m}),f),p=(f,m,y)=>{let E=h(d("button",m),f);return E.type="button",E.onclick=y,E};this.#t=d("dialog","ag-dialog"),this.#t.setAttribute("aria-labelledby",u),this.#t.setAttribute("aria-describedby",u+"-hint");let g=h(d("h2","ag-title"),"settings");g.id=u,this.#c=p("close","ag-button ag-button--quiet",()=>this.close());let b=d("header","ag-topbar ag-dialog-header");b.append(g,this.#c);let N=h(d("p","ag-status"),"settingsHint");N.id=u+"-hint",this.#t.append(b,N);let P=f=>{let m=d("fieldset","ag-settings-group");return m.append(h(d("legend"),f)),this.#t.append(m),m},S=(f,m,y)=>{let E=d("label","ag-field"),W=h(d("span"),m),w=d(y?"select":"input");if(w.name=m,w.dataset.setting=m,y)for(let C of y){let K=d("option");K.value=C.value,C.text?K.textContent=C.text:h(K,C.label),w.append(K)}else w.type="checkbox";w.onchange=()=>{try{e.update({[m]:y?w.value:w.checked}),this.#p()}catch(C){this.#d(C),this.#p(),this.#r.textContent=this.#i.t("settingsError")}},E.append(W,w),this.#n.push({key:m,control:w,options:y}),f.append(E)},Z=f=>f.map(m=>({value:m,label:m})),rt=P("displayGroup");if(S(rt,"language",c),S(rt,"theme",Z(["system","light","dark"])),i.length){let f=P("audioGroup");S(f,"muted");for(let m of i)S(f,m)}n.length>1&&S(P("playGroup"),"difficulty",n);let at=P("accessibilityGroup");S(at,"motion",Z(["system","reduced"])),S(at,"contrast",Z(["normal","high"]));let ct=d("footer","ag-dialog-footer");this.#l=p("reset","ag-button ag-button--quiet",()=>{this.#f?this.#f(this.#i.t("resetAsk"))&&lt():(this.#u.hidden=!1,ht.focus())});let lt=()=>{try{e.reset(),this.#p(),this.#u.hidden=!0,this.#l.focus()}catch(f){this.#d(f),this.#r.textContent=this.#i.t("settingsError")}};this.#u=d("div","ag-reset-confirm"),this.#u.hidden=!0,this.#u.setAttribute("role","group");let Q=h(d("p"),"resetAsk");Q.id=u+"-reset",this.#u.setAttribute("aria-labelledby",Q.id);let ht=p("cancel","ag-button",()=>{this.#u.hidden=!0,this.#l.focus()}),Ot=p("confirmReset","ag-button ag-button--danger",lt);this.#u.append(Q,ht,Ot),this.#r=d("p","ag-status"),this.#r.setAttribute("role","status"),this.#r.setAttribute("aria-live","polite"),this.#r.setAttribute("aria-atomic","true"),ct.append(this.#l,p("done","ag-button ag-button--primary",()=>this.close())),this.#t.append(this.#u,this.#r,ct),this.#t.addEventListener("keydown",f=>{if(f.key==="Escape"&&!this.#u.hidden){f.preventDefault(),this.#u.hidden=!0,this.#l.focus();return}if(f.key!=="Tab")return;let m=[...this.#t.querySelectorAll("button:not(:disabled),select:not(:disabled),input:not(:disabled)")].filter(w=>!w.closest("[hidden]")),y=m[0],E=m.at(-1),W=l.activeElement;f.shiftKey&&W===y?(f.preventDefault(),E.focus()):!f.shiftKey&&W===E&&(f.preventDefault(),y.focus())}),this.#t.addEventListener("close",()=>{this.#u.hidden=!0,this.#o?.isConnected&&this.#o.focus()}),t.append(this.#t),this.#h=e.subscribe(this.#p),this.#p()}#p=()=>{let t=this.#e.getSnapshot();this.#i.setLanguage(t.language),this.#t.lang=t.language;for(let{element:n,key:c}of this.#a)n.textContent=this.#i.t(c);let e=this.#e.status;for(let{key:n,control:c,options:r}of this.#n)r?c.value=t[n]:c.checked=t[n],c.disabled=e==="future"||["effects","music","voice"].includes(n)&&t.muted;let s=["empty","memory","future","invalid"].includes(e)?e:"saved";this.#r.dataset.storage=s;let i=this.#i.t(s);this.#r.textContent!==i&&(this.#r.textContent=i),this.#l.disabled=e==="future"};get element(){return this.#t}open(t=this.#s.ownerDocument.activeElement){if(this.#m)throw new Error("Settings dialog disposed");this.#t.open||(this.#o=t,this.#u.hidden=!0,this.#p(),this.#t.showModal(),this.#c.focus())}close(){this.#t.open&&this.#t.close()}dispose(){this.#m||(this.close(),this.#h(),this.#t.remove(),this.#m=!0)}};var v=(o,t)=>({from:o,to:t}),st=()=>({key:"theme",encoding:"text",fields:[v("","theme")]}),Tt=[{gameId:"agent-pippo",difficulties:["easy","normal","challenge"],difficulty:"normal",channels:["effects","voice"],defaults:{theme:"dark"},messages:{it:{voice:"Lettura automatica"},en:{voice:"Read dialogues aloud"}},legacy:[{key:"agent_pippo_settings",fields:[v("language","language"),v("sounds","effects"),v("difficulty","difficulty")]},{key:"porto_buffo_v2",fields:[v("voice","voice")]}]},{gameId:"battleship",difficulties:["easy","medium","hard"],difficulty:"medium",channels:["effects"],legacy:[st()]},{gameId:"f1-paper-circuit",difficulties:["normal"],difficulty:"normal",channels:[],defaults:{theme:"light"}},{gameId:"hangman",difficulties:["easy","medium","hard"],difficulty:"easy",channels:["effects","voice"],defaults:{theme:"light"},legacy:[st(),{key:"appLanguage",encoding:"text",fields:[v("","language")]},{key:"sfxEnabled",fields:[v("","effects")]},{key:"italianHangmanState",fields:[v("currentDifficulty","difficulty")]}]},{gameId:"ruota-del-tempo",difficulties:["easy","medium"],difficulty:"easy",channels:["effects","voice"],defaults:{theme:"light"}},{gameId:"salti-magici",difficulties:["relaxed","normal"],difficulty:"relaxed",channels:["effects","music"],defaults:{theme:"light"},legacy:[{key:"salti_magici_v1",fields:[v("language","language"),v("sound","effects"),v("sound","music"),v("difficulty","difficulty")]}]},{gameId:"word-chain",difficulties:["2","3"],difficulty:"2",channels:[],legacy:[st()]}];var q=new Map,It=o=>{if(o&&typeof o=="object"){for(let t of Object.values(o))It(t);Object.freeze(o)}return o};function H(o){if(!o||typeof o.gameId!="string"||!/^[a-z0-9][a-z0-9_-]*$/i.test(o.gameId))throw new TypeError("Invalid game profile ID");if(q.has(o.gameId))throw new Error("Game profile already registered: "+o.gameId);let{gameId:t,difficulties:e=["normal"],difficulty:s=e[0],channels:i=[],defaults:n={},messages:c={},legacy:r=[]}=o;if(!e.length||new Set(e).size!==e.length||!e.every(l=>typeof l=="string"&&l)||!e.includes(s)||new Set(i).size!==i.length||i.some(l=>!["effects","music","voice"].includes(l)))throw new TypeError("Invalid profile capabilities");if(Object.keys(n).some(l=>!Object.hasOwn(A,l))||!Array.isArray(r)||r.some(l=>typeof l.key!="string"||!l.key||!["text","json",void 0].includes(l.encoding)||!Array.isArray(l.fields)||l.fields.some(u=>typeof u.from!="string"||!Object.hasOwn(A,u.to))))throw new TypeError("Invalid profile defaults or legacy adapters");let a=It(structuredClone({gameId:t,difficulties:e,difficulty:s,channels:i,defaults:n,messages:c,legacy:r}));return new I({gameId:t,difficulties:e,defaults:{...n,difficulty:s},storage:{getItem:()=>null,setItem:()=>{}}}),q.set(t,a),a}for(let o of Tt)H(o);var kt=Object.freeze(Object.fromEntries(q));function V(o){let t=q.get(o);if(!t)throw new RangeError("Unknown game profile: "+o);return t}var _=class{#s=new Set;#e=[];#i;#t;#n;#a;#h;#o=!1;#c=!1;#l=!0;constructor({input:t,loop:e,audio:s,onPause:i=()=>{},onResume:n=()=>{},document:c=globalThis.document,target:r=globalThis.window,pauseOnBlur:a=!1}={}){this.#i=t,this.#t=e,this.#n=s,this.#a=i,this.#h=n;let l=(d,h,p)=>{d&&(d.addEventListener(h,p),this.#e.push(()=>d.removeEventListener(h,p)))};l(c,"visibilitychange",()=>c.hidden?this.pause("visibility"):this.resume("visibility")),a&&(l(r,"blur",()=>this.pause("focus")),l(r,"focus",()=>this.resume("focus"))),c?.hidden&&this.pause("visibility")}get paused(){return this.#s.size>0}get reasons(){return Object.freeze([...this.#s])}pause(t="manual"){if(this.#o)throw new Error("Lifecycle disposed");if(typeof t!="string"||!t)throw new TypeError("Invalid pause reason");let e=this.paused;this.#s.add(t),e||(this.#l=this.#i?.enabled??!0,this.#c=this.#t?.running??!1,this.#i?.setEnabled(!1),this.#i?.clear(),this.#t?.stop(),this.#n?.stop(),this.#a())}resume(t="manual"){if(this.#o)throw new Error("Lifecycle disposed");this.#s.delete(t)&&!this.paused&&(this.#i?.setEnabled(this.#l),this.#c&&this.#t?.start(),this.#h())}dispose(){if(!this.#o){for(let t of this.#e)t();this.#e=[],this.#i?.clear(),this.#s.clear(),this.#o=!0}}};var it=new Map,J=new Map;function nt(o,{storage:t=()=>globalThis.localStorage,onError:e}={}){let s=V(o),i={...A,...s.defaults,difficulty:s.difficulty},n=typeof t=="function"?t:()=>t,c={language:["it","en"],theme:["system","light","dark"],difficulty:s.difficulties},r=()=>{let a={...i};for(let l of s.legacy)try{let u=n().getItem(l.key);if(u===null)continue;let d=l.encoding==="text"?u:JSON.parse(u);for(let{from:h,to:p}of l.fields){let g=h===""?d:d&&Object.hasOwn(d,h)?d[h]:void 0;Object.hasOwn(i,p)&&(c[p]?c[p].includes(g):typeof g=="boolean")&&(a[p]=g)}}catch(u){e?e(u,"legacy:"+l.key):console.warn("Legacy preference unavailable:",l.key,u)}return{version:1,data:a}};return new I({gameId:o,storage:n,onError:e,difficulties:[...s.difficulties],defaults:i,legacy:s.legacy.map(a=>({key:a.key,parse:l=>l,decode:r}))})}function Mt(o){return it.has(o)||it.set(o,nt(o)),it.get(o)}var Y=class{#s;#e;#i;#t;#n;#a;#h;#o;#c;#l;#r;#d={};constructor({gameId:t,settings:e=Mt(t),root:s=document.body,mount:i,onOpen:n=()=>{},onClose:c=()=>{}}){if(J.has(t))throw new Error("Game UI already mounted: "+t);this.gameId=t,this.root=s,this.settings=e,this.#a=n,this.#h=c;let r=s.ownerDocument,a=V(t);this.#o=s.classList.contains("ag-game"),s.classList.add("ag-game","ag-kit-host"),s.dataset.kitIntegrated=t,this.appearance=new F(s,e),this.audio=new j,this.fullscreen=new z(s);let l={it:{...R.it,medium:"Media",hard:"Difficile",relaxed:"Piccoli esploratori",2:"2 lettere",3:"3 lettere"},en:{...R.en,medium:"Medium",hard:"Hard",relaxed:"Little explorers",2:"2 letters",3:"3 letters"}};for(let h of Object.keys(l))Object.assign(l[h],a.messages[h]);this.i18n=new O(l),this.dialog=new U(s,e,{i18n:this.i18n,channels:[...a.channels],difficulties:a.difficulties.length>1?a.difficulties.map(h=>({value:h,label:h})):[]}),this.dialog.element.dataset.kitDialog=t,this.controls=r.createElement("div"),this.controls.className="ag-kit-controls";let u=(h,p)=>{let g=r.createElement("button");return g.type="button",g.className="ag-button",g.dataset[h==="settings"?"kitSettings":"kitFullscreen"]="",g.addEventListener("click",p),this.controls.append(g),g};this.settingsButton=u("settings",()=>this.open(this.settingsButton)),this.fullscreenButton=u("fullscreen",()=>{this.fullscreen.toggle().catch(h=>console.error("Fullscreen:",h))}),this.settingsButton.setAttribute("aria-haspopup","dialog"),this.settingsButton.setAttribute("aria-expanded","false"),this.dialog.element.id||=t+"-kit-settings",this.settingsButton.setAttribute("aria-controls",this.dialog.element.id),i&&i.append(this.controls),this.#e=matchMedia("(prefers-color-scheme: dark)"),this.#i=()=>{let h=e.getSnapshot();this.i18n.setLanguage(h.language);let p=h.theme==="system"?this.#e.matches:h.theme==="dark";r.documentElement.classList.toggle("dark",p),r.documentElement.lang=h.language,this.audio.setPreferences(h),(h.muted||!h.voice)&&globalThis.speechSynthesis&&globalThis.speechSynthesis.cancel(),this.settingsButton.textContent=this.i18n.t("settings"),this.fullscreenButton.textContent=this.i18n.t(this.fullscreen.active?"exitFullscreen":"fullscreen"),this.fullscreenButton.setAttribute("aria-pressed",String(this.fullscreen.active))},this.#r=this.fullscreen.subscribe(()=>this.#i()),this.#s=e.subscribe(this.#i),this.#e.addEventListener("change",this.#i),this.#i(),this.#t=h=>{h.isTrusted&&a.channels.length&&!e.getSnapshot().muted&&this.audio.unlock()},s.addEventListener("pointerdown",this.#t,!0),s.addEventListener("keydown",this.#t,!0),this.lifecycle=new _({audio:this.audio,onPause:()=>this.#a(),onResume:()=>this.#h(),document:r}),this.#n=()=>{this.dialog.element.open||(this.settingsButton.setAttribute("aria-expanded","false"),this.lifecycle.resume("settings"))},this.dialog.element.addEventListener("close",this.#n),this.#c=new D({keys:{},gamepad:{previous:{axis:1,direction:-1,buttons:[12]},next:{axis:1,direction:1,buttons:[13]},left:{buttons:[14]},right:{buttons:[15]},confirm:{buttons:[0]},back:{buttons:[1]},settings:{buttons:[8]}}});let d=()=>{let h=this.#c.poll(),p=g=>h[g]&&!this.#d[g];if(p("settings")&&(this.dialog.element.open?this.dialog.close():this.open(this.settingsButton)),this.dialog.element.open){let g=[...this.dialog.element.querySelectorAll("button:not(:disabled),input:not(:disabled),select:not(:disabled)")].filter(P=>!P.closest("[hidden]")),b=r.activeElement,N=g.indexOf(b);p("previous")&&g[(N-1+g.length)%g.length]?.focus(),p("next")&&g[(N+1)%g.length]?.focus(),(p("left")||p("right"))&&b?.tagName==="SELECT"&&(b.selectedIndex=(b.selectedIndex+(p("right")?1:-1)+b.options.length)%b.options.length,b.dispatchEvent(new Event("change",{bubbles:!0}))),p("confirm")&&b?.tagName!=="SELECT"&&b?.click(),p("back")&&this.dialog.close()}this.#d=h,this.#l=requestAnimationFrame(d)};this.#l=requestAnimationFrame(d),J.set(t,this),globalThis.__gameKit=this}open(t){if(!this.dialog.element.open){this.lifecycle.pause("settings");try{this.dialog.open(t),this.settingsButton.setAttribute("aria-expanded","true")}catch(e){throw this.lifecycle.resume("settings"),e}}}async dispose(){cancelAnimationFrame(this.#l),this.#c.dispose(),this.lifecycle.dispose(),this.#s(),this.#r(),this.#e.removeEventListener("change",this.#i),this.root.removeEventListener("pointerdown",this.#t,!0),this.root.removeEventListener("keydown",this.#t,!0),this.dialog.element.removeEventListener("close",this.#n),this.dialog.dispose(),this.appearance.dispose(),this.controls.remove(),this.root.classList.remove("ag-kit-host"),this.#o||this.root.classList.remove("ag-game"),delete this.root.dataset.kitIntegrated,J.get(this.gameId)===this&&J.delete(this.gameId),globalThis.__gameKit===this&&delete globalThis.__gameKit,await Promise.all([this.fullscreen.dispose(),this.audio.dispose()])}};function At({onStopAudio:o}){H({gameId:"mimi-preposizioni",channels:["voice","effects"],defaults:{language:"it",voice:!0,effects:!0,music:!1},messages:{it:{normal:"Con calma"},en:{normal:"At your pace"}}});let t=nt("mimi-preposizioni",{onError:(n,c)=>{document.body.dataset.preferenceStorage="unavailable",window.dispatchEvent(new CustomEvent("preference-storage-error",{detail:{operation:c,message:n instanceof Error?n.message:String(n)}}))}}),e=document.getElementById("game-controls");if(!e)throw new Error("Game controls mount missing: #game-controls");let s=new Y({gameId:"mimi-preposizioni",settings:t,root:document.body,mount:e,onOpen:o}),i=()=>{let n=t.getSnapshot();e.lang=n.language,(n.muted||!n.voice)&&o()};return t.subscribe(i),i(),{controller:s,canSpeak:()=>{let n=t.getSnapshot();return!n.muted&&n.voice},canPlaySound:()=>{let n=t.getSnapshot();return!n.muted&&n.effects}}}var ot=class{state=dt();sharedUI;confettiParticles=[];confettiCanvas;confettiCtx;init(){this.sharedUI=At({onStopAudio:()=>bt()}),setInterval(()=>{gt({sound:this.sharedUI.canPlaySound(),voice:this.sharedUI.canSpeak()})},250),this.state.stars=ft(),this.setupElements(),this.setupConfetti(),this.setMode("explore"),this.updateStarsDisplay();let t=()=>{yt(),window.removeEventListener("pointerdown",t)};window.addEventListener("pointerdown",t,{once:!0})}setupElements(){document.getElementById("btn-mode-explore")?.addEventListener("click",()=>this.setMode("explore")),document.getElementById("btn-mode-quiz")?.addEventListener("click",()=>this.setMode("quiz")),document.getElementById("btn-mode-place")?.addEventListener("click",()=>this.setMode("place")),document.getElementById("btn-speak-en")?.addEventListener("click",()=>this.speakCurrent(!0)),document.getElementById("btn-speak-it")?.addEventListener("click",()=>this.speakCurrent(!1)),document.getElementById("cat")?.addEventListener("click",()=>this.meowAndBounce()),G.forEach(e=>{let s="card-"+e.replace(/\s+/g,"-");document.getElementById(s)?.addEventListener("click",()=>this.handleCardClick(e)),document.querySelector(`.spot-${e.replace(/\s+/g,"-")}`)?.addEventListener("click",()=>this.handleHotspotClick(e))})}setMode(t){this.state.mode=t,document.querySelectorAll(".mode-btn").forEach(s=>s.classList.remove("active")),document.getElementById(`btn-mode-${t}`)?.classList.add("active");let e=document.getElementById("stage");t==="explore"?(e?.classList.remove("hotspots-active"),this.moveMimiTo(this.state.currentPrep),this.speakCurrent(!0)):t==="quiz"?(e?.classList.remove("hotspots-active"),this.startQuizRound()):t==="place"&&(e?.classList.add("hotspots-active"),this.startPlaceMission())}moveMimiTo(t){let e=document.getElementById("cat"),s=document.getElementById("box-secondary"),i=document.getElementById("box-rim");if(!e)return;G.forEach(c=>e.classList.remove(L[c].posClass));let n=L[t];e.classList.add(n.posClass),this.state.currentPrep=t,s&&(t==="between"?s.classList.add("visible"):s.classList.remove("visible")),i&&(i.style.display=t==="in"?"block":"none"),this.updateBanner(n),Et()}updateBanner(t){let e=document.getElementById("hl-word-en"),s=document.getElementById("hl-word-it"),i=document.getElementById("text-en"),n=document.getElementById("text-it");e&&(e.textContent=t.enWord),s&&(s.textContent=t.itWord),i&&(i.innerHTML=`The cat is <span class="highlight-word">${t.enWord}</span> the box${t.key==="between"?"es":""}!`),n&&(n.innerHTML=`Il gatto \xE8 <span class="highlight-word">${t.itWord}</span> la scatola${t.key==="between"?"le":""}!`),document.querySelectorAll(".prep-card").forEach(r=>r.classList.remove("selected")),document.getElementById("card-"+t.key.replace(/\s+/g,"-"))?.classList.add("selected")}speakCurrent(t=!0){if(!this.sharedUI.canSpeak())return;let e=L[this.state.currentPrep];t?M(e.enSentence,"en-US"):M(e.itSentence,"it-IT")}meowAndBounce(){xt();let t=document.getElementById("cat");t&&(t.style.transform+=" scale(1.18) rotate(4deg)",setTimeout(()=>{t.style.transform=""},250))}startQuizRound(){this.state.targetPrep=X(this.state.targetPrep),this.moveMimiTo(this.state.targetPrep);let t=document.getElementById("text-en"),e=document.getElementById("text-it");t&&(t.innerHTML='Where is Mimi? <span class="highlight-word">???</span>'),e&&(e.innerHTML="Dov'\xE8 Mimi? Tocca la parola giusta! \u{1F43E}"),document.querySelectorAll(".prep-card").forEach(s=>s.classList.remove("selected")),M("Where is Mimi?","en-US")}startPlaceMission(){this.state.targetPrep=X(this.state.targetPrep);let t=L[this.state.targetPrep],e=document.getElementById("text-en"),s=document.getElementById("text-it");e&&(e.innerHTML=`Put Mimi <span class="highlight-word">${t.enWord}</span> the box!`),s&&(s.innerHTML=`Metti Mimi <span class="highlight-word">${t.itWord}</span> la scatola!`);let i=document.getElementById("box-secondary");i&&(this.state.targetPrep==="between"?i.classList.add("visible"):i.classList.remove("visible")),M(`Put Mimi ${t.enWord} the box!`,"en-US")}handleCardClick(t){this.state.mode==="explore"?(this.moveMimiTo(t),this.speakCurrent(!0)):this.state.mode==="quiz"?this.state.targetPrep&&tt(t,this.state.targetPrep)?(this.giveReward(!0),setTimeout(()=>{this.state.mode==="quiz"&&this.startQuizRound()},1800)):this.giveReward(!1):this.state.mode==="place"&&this.handleHotspotClick(t)}handleHotspotClick(t){this.state.mode==="place"&&(this.state.targetPrep&&tt(t,this.state.targetPrep)?(this.moveMimiTo(t),this.giveReward(!0),setTimeout(()=>{this.state.mode==="place"&&this.startPlaceMission()},2e3)):this.giveReward(!1))}giveReward(t){let e=document.getElementById("feedback"),s=document.getElementById("feedback-text"),i=document.getElementById("feedback-icon");!e||!s||!i||(t?(this.state.stars+=1,pt(this.state.stars),this.updateStarsDisplay(),vt(),this.launchConfetti(),e.classList.remove("wrong"),e.classList.add("show"),i.textContent="\u{1F31F}",s.textContent="BRAVISSIMO! GREAT JOB! \u2B50",M("Great job! Bravissimo!","en-US"),setTimeout(()=>e.classList.remove("show"),1500)):(wt(),e.classList.add("wrong"),e.classList.add("show"),i.textContent="\u{1F4A1}",s.textContent="RIPROVA! TRY AGAIN!",setTimeout(()=>e.classList.remove("show"),1200)))}updateStarsDisplay(){let t=document.getElementById("star-count");t&&(t.textContent=String(this.state.stars))}setupConfetti(){this.confettiCanvas=document.getElementById("confetti-canvas"),this.confettiCtx=this.confettiCanvas.getContext("2d");let t=()=>{this.confettiCanvas.width=window.innerWidth,this.confettiCanvas.height=window.innerHeight};window.addEventListener("resize",t),t();let e=()=>{this.updateConfetti(),requestAnimationFrame(e)};e()}launchConfetti(){let t=["#ff5964","#ffd166","#06d6a0","#118ab2","#9d4edd","#ff9f1c"];for(let e=0;e<70;e++)this.confettiParticles.push({x:this.confettiCanvas.width/2+(Math.random()*200-100),y:this.confettiCanvas.height*.45,vx:(Math.random()-.5)*16,vy:(Math.random()-.9)*14,size:Math.random()*9+6,color:t[Math.floor(Math.random()*t.length)]??"#ffd166",rotation:Math.random()*360,rotSpeed:(Math.random()-.5)*12,alpha:1})}updateConfetti(){this.confettiCtx.clearRect(0,0,this.confettiCanvas.width,this.confettiCanvas.height);for(let t=this.confettiParticles.length-1;t>=0;t--){let e=this.confettiParticles[t];e&&(e.x+=e.vx,e.y+=e.vy,e.vy+=.4,e.rotation+=e.rotSpeed,e.alpha-=.015,this.confettiCtx.save(),this.confettiCtx.translate(e.x,e.y),this.confettiCtx.rotate(e.rotation*Math.PI/180),this.confettiCtx.fillStyle=e.color,this.confettiCtx.globalAlpha=Math.max(0,e.alpha),this.confettiCtx.fillRect(-e.size/2,-e.size/2,e.size,e.size),this.confettiCtx.restore(),(e.alpha<=0||e.y>this.confettiCanvas.height)&&this.confettiParticles.splice(t,1))}}};window.addEventListener("DOMContentLoaded",()=>{new ot().init()});})();
 
 </script>
+  <script defer src="./site-privacy/runtime.js" data-site-profile="game"></script>
 </body>
 </html>
