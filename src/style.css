@@ -81,26 +81,6 @@ body.ag-game * {
   flex-wrap: wrap;
 }
 
-[data-site-home] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  text-decoration: none;
-}
-
-.site-home-icon {
-  display: block;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
 .ag-kit-controls {
   display: flex;
   align-items: center;
