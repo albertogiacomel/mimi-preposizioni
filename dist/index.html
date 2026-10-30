@@ -248,21 +248,23 @@ body.ag-game * {
   flex-wrap: wrap;
 }
 
-.ag-home-link {
+[data-site-home] {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 600;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
   text-decoration: none;
-  padding: 6px 12px;
 }
 
-.ag-home-icon {
+.site-home-icon {
   display: block;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   object-fit: contain;
 }
 
@@ -718,9 +720,8 @@ body[data-ag-theme=dark] .prep-card.selected {
   <div class="ag-shell">
     <header class="ag-topbar">
       <div class="ag-actions">
-        <a href="https://www.giacomel.info/" class="ag-button ag-button--quiet ag-home-link" aria-label="Torna a giacomel.info" data-site-home>
-          <img src="./site-privacy/favicon.svg" width="28" height="28" alt="" class="ag-home-icon">
-          <span>giacomel.info</span>
+        <a href="https://www.giacomel.info/" data-site-home aria-label="Torna alla homepage">
+          <img src="./site-privacy/favicon.svg" width="32" height="32" alt="" class="site-home-icon">
         </a>
         <h1 class="ag-title">🐱 Mimi &amp; The Box</h1>
       </div>
