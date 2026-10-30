@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-10-30T17:26:45.184Z",
+  "action": "create",
+  "record": {
+    "id": "f11a3b5c1858dbde34b51a7560c3994e",
+    "name": "mimi.giacomel.info",
+    "type": "CNAME",
+    "content": "mimi-preposizioni.pages.dev",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-30T17:26:44.646587Z",
+    "modified_on": "2026-10-30T17:26:44.646587Z"
+  },
+  "rollback": "Remove only the DNS record with this receipt ID if explicitly requested."
+}

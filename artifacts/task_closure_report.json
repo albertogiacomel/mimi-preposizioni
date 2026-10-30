@@ -1,0 +1,43 @@
+{
+  "task_id": "mimi-preposizioni-release",
+  "title": "Mimi & The Magic Box - Preposizioni di Luogo per bambini di 6 anni",
+  "status": "COMPLETED",
+  "timestamp": "2026-10-30T17:08:50Z",
+  "scope": "Sviluppo completo da zero, test automatizzati, registrazione nell'ecosistema videogames-kit e pubblicazione su Cloudflare Pages",
+  "deliverables": [
+    {
+      "type": "live_url",
+      "url": "https://mimi-preposizioni.pages.dev/",
+      "http_status": 200,
+      "sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
+      "bytes": 29932
+    },
+    {
+      "type": "source_repo",
+      "path": "C:\\Users\\albyw\\source\\mimi-preposizioni",
+      "commit": "f31a204"
+    },
+    {
+      "type": "ecosystem_registration",
+      "videogames_kit_sites": "registered in sites.json (commit 1e71b3f)",
+      "videogames_kit_consumers": "registered in consumers.json",
+      "website_catalog": "registered in contents/hobbies.ts (commit 7cf6ab8)"
+    }
+  ],
+  "prepositions_covered": [
+    "on",
+    "in",
+    "under",
+    "in front of",
+    "behind",
+    "next to",
+    "between"
+  ],
+  "verifications": {
+    "typecheck": "tsc -p tsconfig.json PASS",
+    "unit_tests": "node --test scripts/core_test.js PASS (4/4)",
+    "build": "scripts/build.js PASS (29932 bytes <= 200KB budget)",
+    "deploy": "wrangler pages deploy dist PASS",
+    "live_probe": "scripts/verify-live.js PASS (HTTP 200, SHA256 match, all 7 prepositions present)"
+  }
+}

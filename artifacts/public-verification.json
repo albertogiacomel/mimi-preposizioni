@@ -1,11 +1,26 @@
 {
-  "verified_at": "2026-10-30T17:07:12.594Z",
-  "url": "https://mimi-preposizioni.pages.dev/",
-  "status": 200,
-  "bytes": 29932,
-  "live_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
-  "local_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
-  "sha256_match": true,
-  "has_title": true,
-  "has_all_7_prepositions": true
+  "pages": {
+    "verified_at": "2026-10-30T17:27:48.543Z",
+    "url": "https://mimi-preposizioni.pages.dev/",
+    "status": 200,
+    "bytes": 29932,
+    "raw_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
+    "normalized_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
+    "local_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
+    "sha256_match": true,
+    "has_title": true,
+    "has_all_7_prepositions": true
+  },
+  "customDomain": {
+    "verified_at": "2026-10-30T17:27:48.656Z",
+    "url": "https://mimi.giacomel.info/",
+    "status": 200,
+    "bytes": 31046,
+    "raw_sha256": "5a00e54ff81abb87e5fe2ef1ba602bd50639514a213091842905b8294976b021",
+    "normalized_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
+    "local_sha256": "953a7a5d5859bc1553e22685f2281b68bb40552fd769b152af506f86a53d7f96",
+    "sha256_match": true,
+    "has_title": true,
+    "has_all_7_prepositions": true
+  }
 }
