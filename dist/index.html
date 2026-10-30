@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mimi & The Magic Box - Impara le Preposizioni di Luogo!</title>
+  <style>
+:root {
+  --bg-gradient: linear-gradient(180deg, #bbf2f6 0%, #d8f3dc 65%, #95d5b2 100%);
+  --primary: #ff6b6b;
+  --secondary: #4ecdc4;
+  --accent: #ffd166;
+  --purple: #9d4edd;
+  --dark: #2b2d42;
+  --card-bg: rgba(255, 255, 255, 0.94);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Comfortaa', 'Nunito', 'Chalkboard SE', 'Comic Sans MS', cursive, system-ui, sans-serif;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--dark);
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title-group h1 {
+  font-size: 1.8rem;
+  color: #ff5964;
+  text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-group p {
+  font-size: 0.95rem;
+  color: #355070;
+  font-weight: bold;
+}
+
+.score-badge {
+  background: #fff;
+  padding: 8px 18px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #e76f51;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  border: 3px solid var(--accent);
+}
+
+.mode-bar {
+  display: flex;
+  gap: 10px;
+  background: rgba(255,255,255,0.75);
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mode-btn {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 18px;
+  border-radius: 40px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mode-btn.active {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(157, 78, 221, 0.4);
+  transform: scale(1.05);
+}
+
+.game-container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.speech-banner {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  border: 3px solid #fff;
+  min-height: 70px;
+}
+
+.prompt-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prompt-en {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #1d3557;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt-it {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #457b9d;
+}
+
+.highlight-word {
+  color: #e63946;
+  background: #ffeaec;
+  padding: 2px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.speaker-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.sound-btn {
+  background: #f1faee;
+  border: 2px solid #a8dadc;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.sound-btn:hover {
+  transform: scale(1.12);
+  background: #e0f2fe;
+}
+
+.stage {
+  width: 100%;
+  height: 380px;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #e8f7ee 70%, #d1f0db 100%);
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.8);
+  border: 4px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: linear-gradient(180deg, #ecd1ad 0%, #deb887 100%);
+  border-top: 6px solid #c89d66;
+}
+
+.floor-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 70px, rgba(0,0,0,0.03) 70px, rgba(0,0,0,0.03) 72px);
+}
+
+.rug {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  height: 80px;
+  background: #ffd670;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border: 4px dashed #ff9770;
+}
+
+.box-center {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 160px;
+  z-index: 10;
+}
+
+.box-second {
+  position: absolute;
+  bottom: 60px;
+  left: 72%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 150px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.box-second.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.svg-box {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+}
+
+.mimi-cat {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+}
+
+.pos-on {
+  bottom: 215px;
+  left: calc(50% - 60px);
+  z-index: 25;
+  transform: scale(1);
+}
+
+.pos-in {
+  bottom: 120px;
+  left: calc(50% - 60px);
+  z-index: 9;
+  transform: scale(0.9);
+}
+
+.pos-under {
+  bottom: 5px;
+  left: calc(50% - 60px);
+  z-index: 5;
+  transform: scale(0.9) rotate(-3deg);
+}
+
+.pos-in-front-of {
+  bottom: 25px;
+  left: calc(50% - 60px);
+  z-index: 30;
+  transform: scale(1.18);
+}
+
+.pos-behind {
+  bottom: 165px;
+  left: calc(50% - 20px);
+  z-index: 5;
+  transform: scale(0.85);
+}
+
+.pos-next-to {
+  bottom: 60px;
+  left: calc(50% + 115px);
+  z-index: 15;
+  transform: scale(1);
+}
+
+.pos-between {
+  bottom: 65px;
+  left: calc(50% + 45px);
+  z-index: 15;
+  transform: scale(0.95);
+}
+
+.box-rim-cover {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 95px;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hotspot {
+  position: absolute;
+  border: 3px dashed #ff758f;
+  background: rgba(255, 117, 143, 0.25);
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #c9184a;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+  transition: all 0.25s ease;
+  z-index: 35;
+}
+
+.hotspots-active .hotspot {
+  opacity: 0.9;
+  pointer-events: auto;
+  transform: scale(1);
+  animation: pulseTarget 1.5s infinite ease-in-out;
+}
+
+.hotspot:hover {
+  background: rgba(255, 117, 143, 0.5);
+  transform: scale(1.15) !important;
+}
+
+@keyframes pulseTarget {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); box-shadow: 0 0 15px rgba(255, 117, 143, 0.8); }
+}
+
+.spot-on { bottom: 220px; left: calc(50% - 45px); }
+.spot-in { bottom: 120px; left: calc(50% - 45px); }
+.spot-under { bottom: 15px; left: calc(50% - 45px); }
+.spot-in-front-of { bottom: 30px; left: calc(50% - 45px); }
+.spot-behind { bottom: 175px; left: calc(50% - 5px); }
+.spot-next-to { bottom: 70px; left: calc(50% + 120px); }
+.spot-between { bottom: 75px; left: calc(50% + 50px); }
+
+.controls-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 10px;
+}
+
+.prep-card {
+  background: #fff;
+  border: 3px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.prep-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.prep-card.selected {
+  border-color: #ff5964;
+  background: #fff5f5;
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(255, 89, 100, 0.25);
+}
+
+.prep-icon {
+  font-size: 1.8rem;
+}
+
+.prep-en {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1e293b;
+  line-height: 1.1;
+}
+
+.prep-it {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.feedback-banner {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: #06d6a0;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(6, 214, 160, 0.4);
+  z-index: 100;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.feedback-banner.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.feedback-banner.wrong {
+  background: #ef476f;
+  box-shadow: 0 6px 20px rgba(239, 71, 111, 0.4);
+}
+
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@media (max-width: 600px) {
+  .title-group h1 { font-size: 1.35rem; }
+  .prompt-en { font-size: 1.15rem; }
+  .stage { height: 320px; }
+  .controls-panel { grid-template-columns: repeat(3, 1fr); }
+  .box-center { width: 150px; height: 135px; }
+  .box-second { width: 140px; height: 125px; left: 74%; }
+  .mimi-cat { width: 95px; height: 95px; }
+  .pos-on { bottom: 180px; left: calc(50% - 47px); }
+  .pos-in { bottom: 100px; left: calc(50% - 47px); }
+  .pos-in-front-of { bottom: 20px; left: calc(50% - 47px); }
+  .pos-behind { bottom: 140px; left: calc(50% - 15px); }
+  .pos-next-to { bottom: 50px; left: calc(50% + 90px); }
+  .pos-between { bottom: 55px; left: calc(50% + 35px); }
+}
+
+</style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <div class="title-group">
+      <h1>🐱 Mimi & The Box 📦</h1>
+      <p>Impara le preposizioni di luogo! / Learn prepositions of place!</p>
+    </div>
+    <div class="score-badge" aria-label="Punteggio stelle">
+      <span>⭐</span>
+      <span id="star-count">0</span>
+    </div>
+  </header>
+
+  <!-- Game Mode Tabs -->
+  <nav class="mode-bar" aria-label="Modalità di gioco">
+    <button class="mode-btn active" id="btn-mode-explore">
+      <span>🔍</span> 1. Esplora & Ascolta
+    </button>
+    <button class="mode-btn" id="btn-mode-quiz">
+      <span>❓</span> 2. Dov'è Mimi? (Quiz)
+    </button>
+    <button class="mode-btn" id="btn-mode-place">
+      <span>🎯</span> 3. Metti Mimi al posto!
+    </button>
+  </nav>
+
+  <main class="game-container">
+
+    <!-- Speech & Text Banner -->
+    <section class="speech-banner" aria-live="polite">
+      <div class="prompt-content">
+        <div class="prompt-en" id="text-en">
+          The cat is <span class="highlight-word" id="hl-word-en">ON</span> the box!
+        </div>
+        <div class="prompt-it" id="text-it">
+          Il gatto è <span class="highlight-word" id="hl-word-it">SOPRA</span> la scatola!
+        </div>
+      </div>
+      <div class="speaker-btns">
+        <button class="sound-btn" id="btn-speak-en" title="Ascolta in Inglese" aria-label="Ascolta frase in inglese">
+          🇬🇧 🔊
+        </button>
+        <button class="sound-btn" id="btn-speak-it" title="Ascolta in Italiano" aria-label="Ascolta frase in italiano">
+          🇮🇹 🔊
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Stage Scene -->
+    <section class="stage" id="stage" aria-label="Scena del gioco">
+
+      <div class="feedback-banner" id="feedback">
+        <span id="feedback-icon">🌟</span>
+        <span id="feedback-text">BRAVISSIMO! GREAT JOB!</span>
+      </div>
+
+      <div class="floor">
+        <div class="floor-stripes"></div>
+      </div>
+      <div class="rug"></div>
+
+      <!-- Main Box (Magic Box) -->
+      <div class="box-center" id="box-main">
+        <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatola magica">
+          <defs>
+            <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffb703" />
+              <stop offset="100%" stop-color="#fb8500" />
+            </linearGradient>
+            <linearGradient id="boxInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6f4e37" />
+              <stop offset="100%" stop-color="#3d2b1f" />
+            </linearGradient>
+            <linearGradient id="boxFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fdc500" />
+              <stop offset="100%" stop-color="#e08e00" />
+            </linearGradient>
+          </defs>
+          <polygon points="20,40 140,40 120,60 40,60" fill="url(#boxInsideGrad)" />
+          <polygon points="20,40 0,25 35,28 40,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
+          <polygon points="140,40 160,25 125,28 120,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
+          <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxFrontGrad)" stroke="#d97706" stroke-width="3"/>
+          <path d="M 80,72 L 83,82 L 93,82 L 85,88 L 88,98 L 80,92 L 72,98 L 75,88 L 67,82 L 77,82 Z" fill="#ffffff" opacity="0.9" />
+          <rect x="45" y="104" width="70" height="18" rx="4" fill="#fff" opacity="0.85"/>
+          <text x="80" y="117" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">MAGIC BOX</text>
+        </svg>
+      </div>
+
+      <!-- Second Box (Used for 'between') -->
+      <div class="box-second" id="box-secondary">
+        <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seconda scatola">
+          <defs>
+            <linearGradient id="boxBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#48cae4" />
+              <stop offset="100%" stop-color="#0096c7" />
+            </linearGradient>
+          </defs>
+          <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxBlueGrad)" stroke="#023e8a" stroke-width="3"/>
+          <circle cx="80" cy="85" r="16" fill="#fff" opacity="0.8"/>
+          <text x="80" y="91" font-size="18" text-anchor="middle">🎁</text>
+        </svg>
+      </div>
+
+      <!-- Front rim cover to make the cat appear genuinely "IN" the box -->
+      <div class="box-rim-cover" id="box-rim">
+        <svg viewBox="0 0 160 95" style="width: 100%; height: 100%;" preserveAspectRatio="none">
+          <path d="M 20,0 L 140,0 L 140,95 L 20,95 Z" fill="#fb8500" opacity="0.97" />
+          <path d="M 80,32 L 83,42 L 93,42 L 85,48 L 88,58 L 80,52 L 72,58 L 75,48 L 67,42 L 77,42 Z" fill="#ffffff" opacity="0.9" />
+        </svg>
+      </div>
+
+      <!-- Target Hotspots for "Metti Mimi" mode -->
+      <div id="hotspots-container">
+        <button class="hotspot spot-on" title="ON" aria-label="Posizione sopra">ON</button>
+        <button class="hotspot spot-in" title="IN" aria-label="Posizione dentro">IN</button>
+        <button class="hotspot spot-under" title="UNDER" aria-label="Posizione sotto">UNDER</button>
+        <button class="hotspot spot-in-front-of" title="IN FRONT OF" aria-label="Posizione davanti">IN FRONT</button>
+        <button class="hotspot spot-behind" title="BEHIND" aria-label="Posizione dietro">BEHIND</button>
+        <button class="hotspot spot-next-to" title="NEXT TO" aria-label="Posizione accanto">NEXT TO</button>
+        <button class="hotspot spot-between" title="BETWEEN" aria-label="Posizione in mezzo">BETWEEN</button>
+      </div>
+
+      <!-- Mimi The Cat Character -->
+      <div class="mimi-cat pos-on" id="cat" role="button" tabindex="0" aria-label="Mimi il gattino">
+        <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
+          <path d="M 90,85 C 110,80 115,55 105,45 C 95,45 92,60 85,75 Z" fill="#ff9f1c"/>
+          <ellipse cx="60" cy="78" rx="35" ry="32" fill="#ff9f1c" />
+          <ellipse cx="60" cy="84" rx="22" ry="20" fill="#fff3b0" />
+          <circle cx="42" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
+          <circle cx="78" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
+          <polygon points="32,45 20,12 48,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
+          <polygon points="30,38 24,18 42,28" fill="#f4a261" />
+          <polygon points="88,45 100,12 72,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
+          <polygon points="90,38 96,18 78,28" fill="#f4a261" />
+          <circle cx="60" cy="46" r="32" fill="#ff9f1c" />
+          <circle cx="36" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
+          <circle cx="84" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
+          <ellipse cx="46" cy="42" rx="7" ry="9" fill="#2b2d42" />
+          <circle cx="44" cy="39" r="3" fill="#ffffff" />
+          <circle cx="48" cy="46" r="1.5" fill="#ffffff" />
+          <ellipse cx="74" cy="42" rx="7" ry="9" fill="#2b2d42" />
+          <circle cx="72" cy="39" r="3" fill="#ffffff" />
+          <circle cx="76" cy="46" r="1.5" fill="#ffffff" />
+          <polygon points="57,51 63,51 60,55" fill="#e76f51" />
+          <path d="M 54,57 Q 60,63 66,57" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="25" y1="48" x2="10" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="54" x2="8" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="95" y1="48" x2="110" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="96" y1="54" x2="112" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- Prepositions Grid / Choice Buttons -->
+    <section class="controls-panel" id="controls" aria-label="Pulsanti preposizioni">
+      <button class="prep-card selected" id="card-on">
+        <span class="prep-icon">🔼</span>
+        <span class="prep-en">ON</span>
+        <span class="prep-it">Sopra</span>
+      </button>
+
+      <button class="prep-card" id="card-in">
+        <span class="prep-icon">📥</span>
+        <span class="prep-en">IN</span>
+        <span class="prep-it">Dentro</span>
+      </button>
+
+      <button class="prep-card" id="card-under">
+        <span class="prep-icon">🔽</span>
+        <span class="prep-en">UNDER</span>
+        <span class="prep-it">Sotto</span>
+      </button>
+
+      <button class="prep-card" id="card-in-front-of">
+        <span class="prep-icon">👀</span>
+        <span class="prep-en">IN FRONT OF</span>
+        <span class="prep-it">Davanti a</span>
+      </button>
+
+      <button class="prep-card" id="card-behind">
+        <span class="prep-icon">🙈</span>
+        <span class="prep-en">BEHIND</span>
+        <span class="prep-it">Dietro</span>
+      </button>
+
+      <button class="prep-card" id="card-next-to">
+        <span class="prep-icon">👉</span>
+        <span class="prep-en">NEXT TO</span>
+        <span class="prep-it">Accanto a</span>
+      </button>
+
+      <button class="prep-card" id="card-between">
+        <span class="prep-icon">↔️</span>
+        <span class="prep-en">BETWEEN</span>
+        <span class="prep-it">Tra / In mezzo</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+"use strict";(()=>{var l={on:{key:"on",posClass:"pos-on",icon:"\u{1F53C}",enWord:"ON",itWord:"SOPRA",enSentence:"The cat is ON the box!",itSentence:"Il gatto \xE8 SOPRA la scatola!",enPrompt:"Put Mimi ON the box!",itPrompt:"Metti Mimi SOPRA la scatola!"},in:{key:"in",posClass:"pos-in",icon:"\u{1F4E5}",enWord:"IN",itWord:"DENTRO",enSentence:"The cat is IN the box!",itSentence:"Il gatto \xE8 DENTRO la scatola!",enPrompt:"Put Mimi IN the box!",itPrompt:"Metti Mimi DENTRO la scatola!"},under:{key:"under",posClass:"pos-under",icon:"\u{1F53D}",enWord:"UNDER",itWord:"SOTTO",enSentence:"The cat is UNDER the box!",itSentence:"Il gatto \xE8 SOTTO la scatola!",enPrompt:"Put Mimi UNDER the box!",itPrompt:"Metti Mimi SOTTO la scatola!"},"in front of":{key:"in front of",posClass:"pos-in-front-of",icon:"\u{1F440}",enWord:"IN FRONT OF",itWord:"DAVANTI A",enSentence:"The cat is IN FRONT OF the box!",itSentence:"Il gatto \xE8 DAVANTI alla scatola!",enPrompt:"Put Mimi IN FRONT OF the box!",itPrompt:"Metti Mimi DAVANTI alla scatola!"},behind:{key:"behind",posClass:"pos-behind",icon:"\u{1F648}",enWord:"BEHIND",itWord:"DIETRO",enSentence:"The cat is BEHIND the box!",itSentence:"Il gatto \xE8 DIETRO la scatola!",enPrompt:"Put Mimi BEHIND the box!",itPrompt:"Metti Mimi DIETRO la scatola!"},"next to":{key:"next to",posClass:"pos-next-to",icon:"\u{1F449}",enWord:"NEXT TO",itWord:"ACCANTO A",enSentence:"The cat is NEXT TO the box!",itSentence:"Il gatto \xE8 ACCANTO alla scatola!",enPrompt:"Put Mimi NEXT TO the box!",itPrompt:"Metti Mimi ACCANTO alla scatola!"},between:{key:"between",posClass:"pos-between",icon:"\u2194\uFE0F",enWord:"BETWEEN",itWord:"IN MEZZO A",enSentence:"The cat is BETWEEN the boxes!",itSentence:"Il gatto \xE8 IN MEZZO alle scatole!",enPrompt:"Put Mimi BETWEEN the boxes!",itPrompt:"Metti Mimi IN MEZZO alle scatole!"}},p=Object.keys(l);function v(){return{mode:"explore",currentPrep:"on",targetPrep:null,stars:0}}function h(n){let t=n?p.filter(i=>i!==n):p,e=Math.floor(Math.random()*t.length);return t[e]??"on"}function u(n,t){return n.trim().toLowerCase()===t.trim().toLowerCase()}var x="mimi_preposizioni_save_v1";function y(){try{let n=localStorage.getItem(x);if(!n)return 0;let t=JSON.parse(n);return typeof t=="object"&&t!==null&&typeof t.stars=="number"?Math.max(0,Math.floor(t.stars)):0}catch{return 0}}function T(n){try{let t=JSON.stringify({version:1,stars:n});return localStorage.setItem(x,t),!0}catch{return!1}}var m=null;function f(){if(!m){let n=window.AudioContext||window.webkitAudioContext;m=new n}return m.state==="suspended"&&m.resume(),m}function E(){try{f()}catch{}}function c(n,t="sine",e=.2,i=.25){try{let o=f(),s=o.createOscillator(),a=o.createGain(),r=o.currentTime;s.type=t,s.frequency.setValueAtTime(n,r),a.gain.setValueAtTime(i,r),a.gain.exponentialRampToValueAtTime(.001,r+e),s.connect(a),a.connect(o.destination),s.start(r),s.stop(r+e)}catch{}}function P(){c(523.25,"triangle",.12,.2),setTimeout(()=>c(659.25,"triangle",.12,.2),100),setTimeout(()=>c(783.99,"triangle",.22,.22),200),setTimeout(()=>c(1046.5,"triangle",.4,.25),320)}function S(){c(260,"sawtooth",.2,.15),setTimeout(()=>c(196,"sawtooth",.3,.15),150)}function C(){c(880,"sine",.08,.18)}function b(){try{let n=f(),t=n.createOscillator(),e=n.createGain(),i=n.currentTime;t.type="triangle",t.frequency.setValueAtTime(450,i),t.frequency.linearRampToValueAtTime(820,i+.14),t.frequency.exponentialRampToValueAtTime(480,i+.34),e.gain.setValueAtTime(.01,i),e.gain.linearRampToValueAtTime(.25,i+.08),e.gain.exponentialRampToValueAtTime(.001,i+.36),t.connect(e),e.connect(n.destination),t.start(i),t.stop(i+.38)}catch{}}function d(n,t="en-US"){if("speechSynthesis"in window)try{window.speechSynthesis.cancel();let e=new SpeechSynthesisUtterance(n);e.lang=t,e.rate=.88,e.pitch=1.15;let o=window.speechSynthesis.getVoices().find(s=>s.lang.toLowerCase().startsWith(t.slice(0,2).toLowerCase()));o&&(e.voice=o),window.speechSynthesis.speak(e)}catch{}}var g=class{state=v();confettiParticles=[];confettiCanvas;confettiCtx;init(){this.state.stars=y(),this.setupElements(),this.setupConfetti(),this.setMode("explore"),this.updateStarsDisplay();let t=()=>{E(),window.removeEventListener("pointerdown",t)};window.addEventListener("pointerdown",t,{once:!0})}setupElements(){document.getElementById("btn-mode-explore")?.addEventListener("click",()=>this.setMode("explore")),document.getElementById("btn-mode-quiz")?.addEventListener("click",()=>this.setMode("quiz")),document.getElementById("btn-mode-place")?.addEventListener("click",()=>this.setMode("place")),document.getElementById("btn-speak-en")?.addEventListener("click",()=>this.speakCurrent(!0)),document.getElementById("btn-speak-it")?.addEventListener("click",()=>this.speakCurrent(!1)),document.getElementById("cat")?.addEventListener("click",()=>this.meowAndBounce()),p.forEach(e=>{let i="card-"+e.replace(/\s+/g,"-");document.getElementById(i)?.addEventListener("click",()=>this.handleCardClick(e)),document.querySelector(`.spot-${e.replace(/\s+/g,"-")}`)?.addEventListener("click",()=>this.handleHotspotClick(e))})}setMode(t){this.state.mode=t,document.querySelectorAll(".mode-btn").forEach(i=>i.classList.remove("active")),document.getElementById(`btn-mode-${t}`)?.classList.add("active");let e=document.getElementById("stage");t==="explore"?(e?.classList.remove("hotspots-active"),this.moveMimiTo(this.state.currentPrep),this.speakCurrent(!0)):t==="quiz"?(e?.classList.remove("hotspots-active"),this.startQuizRound()):t==="place"&&(e?.classList.add("hotspots-active"),this.startPlaceMission())}moveMimiTo(t){let e=document.getElementById("cat"),i=document.getElementById("box-secondary"),o=document.getElementById("box-rim");if(!e)return;p.forEach(a=>e.classList.remove(l[a].posClass));let s=l[t];e.classList.add(s.posClass),this.state.currentPrep=t,i&&(t==="between"?i.classList.add("visible"):i.classList.remove("visible")),o&&(o.style.display=t==="in"?"block":"none"),this.updateBanner(s),C()}updateBanner(t){let e=document.getElementById("hl-word-en"),i=document.getElementById("hl-word-it"),o=document.getElementById("text-en"),s=document.getElementById("text-it");e&&(e.textContent=t.enWord),i&&(i.textContent=t.itWord),o&&(o.innerHTML=`The cat is <span class="highlight-word">${t.enWord}</span> the box${t.key==="between"?"es":""}!`),s&&(s.innerHTML=`Il gatto \xE8 <span class="highlight-word">${t.itWord}</span> la scatola${t.key==="between"?"le":""}!`),document.querySelectorAll(".prep-card").forEach(r=>r.classList.remove("selected")),document.getElementById("card-"+t.key.replace(/\s+/g,"-"))?.classList.add("selected")}speakCurrent(t=!0){let e=l[this.state.currentPrep];t?d(e.enSentence,"en-US"):d(e.itSentence,"it-IT")}meowAndBounce(){b();let t=document.getElementById("cat");t&&(t.style.transform+=" scale(1.18) rotate(4deg)",setTimeout(()=>{t.style.transform=""},250))}startQuizRound(){this.state.targetPrep=h(this.state.targetPrep),this.moveMimiTo(this.state.targetPrep);let t=document.getElementById("text-en"),e=document.getElementById("text-it");t&&(t.innerHTML='Where is Mimi? <span class="highlight-word">???</span>'),e&&(e.innerHTML="Dov'\xE8 Mimi? Tocca la parola giusta! \u{1F43E}"),document.querySelectorAll(".prep-card").forEach(i=>i.classList.remove("selected")),d("Where is Mimi?","en-US")}startPlaceMission(){this.state.targetPrep=h(this.state.targetPrep);let t=l[this.state.targetPrep],e=document.getElementById("text-en"),i=document.getElementById("text-it");e&&(e.innerHTML=`Put Mimi <span class="highlight-word">${t.enWord}</span> the box!`),i&&(i.innerHTML=`Metti Mimi <span class="highlight-word">${t.itWord}</span> la scatola!`);let o=document.getElementById("box-secondary");o&&(this.state.targetPrep==="between"?o.classList.add("visible"):o.classList.remove("visible")),d(`Put Mimi ${t.enWord} the box!`,"en-US")}handleCardClick(t){this.state.mode==="explore"?(this.moveMimiTo(t),this.speakCurrent(!0)):this.state.mode==="quiz"?this.state.targetPrep&&u(t,this.state.targetPrep)?(this.giveReward(!0),setTimeout(()=>{this.state.mode==="quiz"&&this.startQuizRound()},1800)):this.giveReward(!1):this.state.mode==="place"&&this.handleHotspotClick(t)}handleHotspotClick(t){this.state.mode==="place"&&(this.state.targetPrep&&u(t,this.state.targetPrep)?(this.moveMimiTo(t),this.giveReward(!0),setTimeout(()=>{this.state.mode==="place"&&this.startPlaceMission()},2e3)):this.giveReward(!1))}giveReward(t){let e=document.getElementById("feedback"),i=document.getElementById("feedback-text"),o=document.getElementById("feedback-icon");!e||!i||!o||(t?(this.state.stars+=1,T(this.state.stars),this.updateStarsDisplay(),P(),this.launchConfetti(),e.classList.remove("wrong"),e.classList.add("show"),o.textContent="\u{1F31F}",i.textContent="BRAVISSIMO! GREAT JOB! \u2B50",d("Great job! Bravissimo!","en-US"),setTimeout(()=>e.classList.remove("show"),1500)):(S(),e.classList.add("wrong"),e.classList.add("show"),o.textContent="\u{1F4A1}",i.textContent="RIPROVA! TRY AGAIN!",setTimeout(()=>e.classList.remove("show"),1200)))}updateStarsDisplay(){let t=document.getElementById("star-count");t&&(t.textContent=String(this.state.stars))}setupConfetti(){this.confettiCanvas=document.getElementById("confetti-canvas"),this.confettiCtx=this.confettiCanvas.getContext("2d");let t=()=>{this.confettiCanvas.width=window.innerWidth,this.confettiCanvas.height=window.innerHeight};window.addEventListener("resize",t),t();let e=()=>{this.updateConfetti(),requestAnimationFrame(e)};e()}launchConfetti(){let t=["#ff5964","#ffd166","#06d6a0","#118ab2","#9d4edd","#ff9f1c"];for(let e=0;e<70;e++)this.confettiParticles.push({x:this.confettiCanvas.width/2+(Math.random()*200-100),y:this.confettiCanvas.height*.45,vx:(Math.random()-.5)*16,vy:(Math.random()-.9)*14,size:Math.random()*9+6,color:t[Math.floor(Math.random()*t.length)]??"#ffd166",rotation:Math.random()*360,rotSpeed:(Math.random()-.5)*12,alpha:1})}updateConfetti(){this.confettiCtx.clearRect(0,0,this.confettiCanvas.width,this.confettiCanvas.height);for(let t=this.confettiParticles.length-1;t>=0;t--){let e=this.confettiParticles[t];e&&(e.x+=e.vx,e.y+=e.vy,e.vy+=.4,e.rotation+=e.rotSpeed,e.alpha-=.015,this.confettiCtx.save(),this.confettiCtx.translate(e.x,e.y),this.confettiCtx.rotate(e.rotation*Math.PI/180),this.confettiCtx.fillStyle=e.color,this.confettiCtx.globalAlpha=Math.max(0,e.alpha),this.confettiCtx.fillRect(-e.size/2,-e.size/2,e.size,e.size),this.confettiCtx.restore(),(e.alpha<=0||e.y>this.confettiCanvas.height)&&this.confettiParticles.splice(t,1))}}};window.addEventListener("DOMContentLoaded",()=>{new g().init()});})();
+
+</script>
+</body>
+</html>

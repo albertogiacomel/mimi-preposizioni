@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mimi & The Magic Box - Impara le Preposizioni di Luogo!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <div class="title-group">
+      <h1>🐱 Mimi & The Box 📦</h1>
+      <p>Impara le preposizioni di luogo! / Learn prepositions of place!</p>
+    </div>
+    <div class="score-badge" aria-label="Punteggio stelle">
+      <span>⭐</span>
+      <span id="star-count">0</span>
+    </div>
+  </header>
+
+  <!-- Game Mode Tabs -->
+  <nav class="mode-bar" aria-label="Modalità di gioco">
+    <button class="mode-btn active" id="btn-mode-explore">
+      <span>🔍</span> 1. Esplora & Ascolta
+    </button>
+    <button class="mode-btn" id="btn-mode-quiz">
+      <span>❓</span> 2. Dov'è Mimi? (Quiz)
+    </button>
+    <button class="mode-btn" id="btn-mode-place">
+      <span>🎯</span> 3. Metti Mimi al posto!
+    </button>
+  </nav>
+
+  <main class="game-container">
+
+    <!-- Speech & Text Banner -->
+    <section class="speech-banner" aria-live="polite">
+      <div class="prompt-content">
+        <div class="prompt-en" id="text-en">
+          The cat is <span class="highlight-word" id="hl-word-en">ON</span> the box!
+        </div>
+        <div class="prompt-it" id="text-it">
+          Il gatto è <span class="highlight-word" id="hl-word-it">SOPRA</span> la scatola!
+        </div>
+      </div>
+      <div class="speaker-btns">
+        <button class="sound-btn" id="btn-speak-en" title="Ascolta in Inglese" aria-label="Ascolta frase in inglese">
+          🇬🇧 🔊
+        </button>
+        <button class="sound-btn" id="btn-speak-it" title="Ascolta in Italiano" aria-label="Ascolta frase in italiano">
+          🇮🇹 🔊
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Stage Scene -->
+    <section class="stage" id="stage" aria-label="Scena del gioco">
+
+      <div class="feedback-banner" id="feedback">
+        <span id="feedback-icon">🌟</span>
+        <span id="feedback-text">BRAVISSIMO! GREAT JOB!</span>
+      </div>
+
+      <div class="floor">
+        <div class="floor-stripes"></div>
+      </div>
+      <div class="rug"></div>
+
+      <!-- Main Box (Magic Box) -->
+      <div class="box-center" id="box-main">
+        <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatola magica">
+          <defs>
+            <linearGradient id="boxFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffb703" />
+              <stop offset="100%" stop-color="#fb8500" />
+            </linearGradient>
+            <linearGradient id="boxInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6f4e37" />
+              <stop offset="100%" stop-color="#3d2b1f" />
+            </linearGradient>
+            <linearGradient id="boxFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fdc500" />
+              <stop offset="100%" stop-color="#e08e00" />
+            </linearGradient>
+          </defs>
+          <polygon points="20,40 140,40 120,60 40,60" fill="url(#boxInsideGrad)" />
+          <polygon points="20,40 0,25 35,28 40,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
+          <polygon points="140,40 160,25 125,28 120,40" fill="url(#boxFlapGrad)" stroke="#c26d00" stroke-width="2"/>
+          <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxFrontGrad)" stroke="#d97706" stroke-width="3"/>
+          <path d="M 80,72 L 83,82 L 93,82 L 85,88 L 88,98 L 80,92 L 72,98 L 75,88 L 67,82 L 77,82 Z" fill="#ffffff" opacity="0.9" />
+          <rect x="45" y="104" width="70" height="18" rx="4" fill="#fff" opacity="0.85"/>
+          <text x="80" y="117" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">MAGIC BOX</text>
+        </svg>
+      </div>
+
+      <!-- Second Box (Used for 'between') -->
+      <div class="box-second" id="box-secondary">
+        <svg class="svg-box" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seconda scatola">
+          <defs>
+            <linearGradient id="boxBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#48cae4" />
+              <stop offset="100%" stop-color="#0096c7" />
+            </linearGradient>
+          </defs>
+          <rect x="20" y="40" width="120" height="90" rx="8" fill="url(#boxBlueGrad)" stroke="#023e8a" stroke-width="3"/>
+          <circle cx="80" cy="85" r="16" fill="#fff" opacity="0.8"/>
+          <text x="80" y="91" font-size="18" text-anchor="middle">🎁</text>
+        </svg>
+      </div>
+
+      <!-- Front rim cover to make the cat appear genuinely "IN" the box -->
+      <div class="box-rim-cover" id="box-rim">
+        <svg viewBox="0 0 160 95" style="width: 100%; height: 100%;" preserveAspectRatio="none">
+          <path d="M 20,0 L 140,0 L 140,95 L 20,95 Z" fill="#fb8500" opacity="0.97" />
+          <path d="M 80,32 L 83,42 L 93,42 L 85,48 L 88,58 L 80,52 L 72,58 L 75,48 L 67,42 L 77,42 Z" fill="#ffffff" opacity="0.9" />
+        </svg>
+      </div>
+
+      <!-- Target Hotspots for "Metti Mimi" mode -->
+      <div id="hotspots-container">
+        <button class="hotspot spot-on" title="ON" aria-label="Posizione sopra">ON</button>
+        <button class="hotspot spot-in" title="IN" aria-label="Posizione dentro">IN</button>
+        <button class="hotspot spot-under" title="UNDER" aria-label="Posizione sotto">UNDER</button>
+        <button class="hotspot spot-in-front-of" title="IN FRONT OF" aria-label="Posizione davanti">IN FRONT</button>
+        <button class="hotspot spot-behind" title="BEHIND" aria-label="Posizione dietro">BEHIND</button>
+        <button class="hotspot spot-next-to" title="NEXT TO" aria-label="Posizione accanto">NEXT TO</button>
+        <button class="hotspot spot-between" title="BETWEEN" aria-label="Posizione in mezzo">BETWEEN</button>
+      </div>
+
+      <!-- Mimi The Cat Character -->
+      <div class="mimi-cat pos-on" id="cat" role="button" tabindex="0" aria-label="Mimi il gattino">
+        <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
+          <path d="M 90,85 C 110,80 115,55 105,45 C 95,45 92,60 85,75 Z" fill="#ff9f1c"/>
+          <ellipse cx="60" cy="78" rx="35" ry="32" fill="#ff9f1c" />
+          <ellipse cx="60" cy="84" rx="22" ry="20" fill="#fff3b0" />
+          <circle cx="42" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
+          <circle cx="78" cy="104" r="10" fill="#fff3b0" stroke="#ff9f1c" stroke-width="2"/>
+          <polygon points="32,45 20,12 48,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
+          <polygon points="30,38 24,18 42,28" fill="#f4a261" />
+          <polygon points="88,45 100,12 72,28" fill="#ff9f1c" stroke="#e07a5f" stroke-width="2"/>
+          <polygon points="90,38 96,18 78,28" fill="#f4a261" />
+          <circle cx="60" cy="46" r="32" fill="#ff9f1c" />
+          <circle cx="36" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
+          <circle cx="84" cy="54" r="6" fill="#ff6b6b" opacity="0.6"/>
+          <ellipse cx="46" cy="42" rx="7" ry="9" fill="#2b2d42" />
+          <circle cx="44" cy="39" r="3" fill="#ffffff" />
+          <circle cx="48" cy="46" r="1.5" fill="#ffffff" />
+          <ellipse cx="74" cy="42" rx="7" ry="9" fill="#2b2d42" />
+          <circle cx="72" cy="39" r="3" fill="#ffffff" />
+          <circle cx="76" cy="46" r="1.5" fill="#ffffff" />
+          <polygon points="57,51 63,51 60,55" fill="#e76f51" />
+          <path d="M 54,57 Q 60,63 66,57" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="25" y1="48" x2="10" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="54" x2="8" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="95" y1="48" x2="110" y2="44" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+          <line x1="96" y1="54" x2="112" y2="56" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- Prepositions Grid / Choice Buttons -->
+    <section class="controls-panel" id="controls" aria-label="Pulsanti preposizioni">
+      <button class="prep-card selected" id="card-on">
+        <span class="prep-icon">🔼</span>
+        <span class="prep-en">ON</span>
+        <span class="prep-it">Sopra</span>
+      </button>
+
+      <button class="prep-card" id="card-in">
+        <span class="prep-icon">📥</span>
+        <span class="prep-en">IN</span>
+        <span class="prep-it">Dentro</span>
+      </button>
+
+      <button class="prep-card" id="card-under">
+        <span class="prep-icon">🔽</span>
+        <span class="prep-en">UNDER</span>
+        <span class="prep-it">Sotto</span>
+      </button>
+
+      <button class="prep-card" id="card-in-front-of">
+        <span class="prep-icon">👀</span>
+        <span class="prep-en">IN FRONT OF</span>
+        <span class="prep-it">Davanti a</span>
+      </button>
+
+      <button class="prep-card" id="card-behind">
+        <span class="prep-icon">🙈</span>
+        <span class="prep-en">BEHIND</span>
+        <span class="prep-it">Dietro</span>
+      </button>
+
+      <button class="prep-card" id="card-next-to">
+        <span class="prep-icon">👉</span>
+        <span class="prep-en">NEXT TO</span>
+        <span class="prep-it">Accanto a</span>
+      </button>
+
+      <button class="prep-card" id="card-between">
+        <span class="prep-icon">↔️</span>
+        <span class="prep-en">BETWEEN</span>
+        <span class="prep-it">Tra / In mezzo</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
