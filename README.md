@@ -39,4 +39,6 @@ node scripts/verify-live.js
 ### CI e pubblicazione
 `.github/workflows/ci.yml` esegue tipi, build, test unitari, kit e browser su ogni push. Il job `publish` riusa `recover-games.yml` come gli altri giochi, ma parte solo con la variabile di repository `MIMI_PUBLISH=true` e il secret `CLOUDFLARE_API_TOKEN`: finché mancano, la CI resta verde e il rilascio resta manuale con `npm run deploy`.
 
+Il rilascio verificato passa dal workflow centrale `pages-deploy.yml` del repo AgentPippo (progetto `mimi-preposizioni`, verifica dell'hash live).
+
 Il build legge il kit da `shared/videogames-kit` e i token da `dist/site-privacy`: nessun percorso fuori dal repository.
