@@ -4,19 +4,19 @@
   "site": "mimi.giacomel.info",
   "source": {
     "repository": "albertogiacomel/videogames-kit",
-    "commit": "8aa9a5e8b7970dbb9835e270903e0c0928010f5d",
-    "dirty": true
+    "commit": "9ad795418b8bca2643bbcfb08259cbe4d6f27543",
+    "dirty": false
   },
   "files": [
     {
       "path": "runtime.js",
-      "bytes": 24763,
-      "sha256": "3b9773a3c86c664b1b3df41a453500e7468da5bbb6827ee6fa4edb64c5622642"
+      "bytes": 25247,
+      "sha256": "6c0a846b62c12cbb31ae7db89906879540c98a43057d31cea51c232898913586"
     },
     {
       "path": "site.css",
-      "bytes": 11408,
-      "sha256": "96c625144345850a906689875695ec67572799cd2d65ded81d2d6da56ad86014"
+      "bytes": 11906,
+      "sha256": "9693e4254094773606d0a7d138f3bc285700d15c74d270feffc41a86deb14a7f"
     },
     {
       "path": "favicon.svg",

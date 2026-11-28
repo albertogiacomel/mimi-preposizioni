@@ -68,6 +68,21 @@
 @media(max-height:550px) and (orientation:landscape){.playing .site-header,.playing .site-footer,.ag-game .site-header,.ag-game .site-footer,html:has(.ag-game) .site-header,html:has(.ag-game) .site-footer{display:none!important}}
 @media(prefers-reduced-motion:reduce){#klaro *, .site-header *, .site-footer *{transition:none!important;animation:none!important}}
 
+/* Aural UI tactile feedback and tabular numbers */
+.site-header a:active:not([aria-disabled="true"]),
+.site-header button:active:not(:disabled),
+.site-footer a:active:not([aria-disabled="true"]),
+.site-footer button:active:not(:disabled),
+.site-policy-action:active:not(:disabled),
+.site-languages button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+[data-telemetry], [data-metric], .tabular-nums {
+  font-feature-settings: "tnum" 1, "zero" 1;
+  font-variant-numeric: tabular-nums;
+}
+
 html[data-site-profile=portfolio]{--site-header-height:72px}
 html[data-site-profile=portfolio] .site-header{position:sticky;top:0;z-index:105}
 html[data-site-profile=portfolio] main [id]{scroll-margin-top:calc(var(--site-header-height) + 88px)}
