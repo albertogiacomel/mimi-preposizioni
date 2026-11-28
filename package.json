@@ -5,9 +5,14 @@
   "type": "module",
   "description": "Videogioco educativo per bambini di 6 anni sulle preposizioni di luogo in inglese e italiano",
   "scripts": {
-    "build": "npm run typecheck && node scripts/build.js",
+    "build": "node scripts/site-privacy-check.js && node scripts/game-kit-check.js && npm run typecheck && node scripts/build.js",
     "typecheck": "tsc -p tsconfig.json",
+    "check:types": "tsc -p tsconfig.json",
+    "check:kit": "node scripts/game-kit-check.js",
+    "check:privacy": "node scripts/site-privacy-check.js",
     "test": "node --test scripts/core_test.js",
+    "test:kit": "node --test scripts/game-kit-test.js",
+    "test:kit:browser": "node scripts/game-kit-browser-test.js",
     "deploy": "node scripts/deploy.js"
   },
   "engines": {

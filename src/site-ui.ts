@@ -1,5 +1,5 @@
-import { registerGameProfile } from '../../videogames-kit/src/index.js';
-import { createIntegratedSettings, GameUIController } from '../../videogames-kit/src/integration.js';
+import { registerGameProfile } from '../shared/videogames-kit/src/index.js';
+import { createIntegratedSettings, GameUIController } from '../shared/videogames-kit/src/integration.js';
 
 export interface SharedUIHandle {
   controller: GameUIController;

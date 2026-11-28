@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { registerGameProfile } from '../shared/videogames-kit/src/index.js';
 import { createIntegratedSettings } from '../shared/videogames-kit/src/integration.js';
 const gameId = 'mimi-preposizioni';
+registerGameProfile({
+  gameId,
+  channels: ['voice', 'effects'],
+  defaults: { language: 'it', voice: true, effects: true, music: false },
+  messages: { it: { normal: 'Con calma' }, en: { normal: 'At your pace' } }
+});
 const fixtures = {
   'agent-pippo': { agent_pippo_settings: JSON.stringify({language:'en',sounds:false,difficulty:'challenge'}) },
   battleship: { theme:'dark' }, 'f1-paper-circuit': {},
@@ -9,6 +16,7 @@ const fixtures = {
   'ruota-del-tempo': {},
   'salti-magici': { salti_magici_v1:JSON.stringify({version:1,theme:'elsa',language:'en',sound:false,difficulty:'normal',worlds:{classic:{unlocked:2,best:[{score:10,stars:2},null,null],resume:null},elsa:{unlocked:1,best:[null,null,null],resume:null}}}) },
   'word-chain': {theme:'dark'},
+  'mimi-preposizioni': {},
 };
 function fixture() {
   const values = new Map(Object.entries(fixtures[gameId]));

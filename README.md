@@ -26,9 +26,17 @@ Videogioco educativo per bambini di 6 anni per apprendere le preposizioni di luo
 ### Comandi
 ```sh
 npm install
-npm run typecheck
-npm run test
-npm run build
-npm run deploy
+npm run check:types    # tsc strict
+npm test               # logica di gioco
+npm run check:kit      # hash del kit vendorizzato
+npm run test:kit       # impostazioni integrate
+npm run test:kit:browser  # controlli e gameplay in Chrome (BROWSER_BINARY)
+npm run build          # privacy, kit, tipi e bundle
+npm run deploy         # Cloudflare Pages, richiede wrangler autenticato
 node scripts/verify-live.js
 ```
+
+### CI e pubblicazione
+`.github/workflows/ci.yml` esegue tipi, build, test unitari, kit e browser su ogni push. Il job `publish` riusa `recover-games.yml` come gli altri giochi, ma parte solo con la variabile di repository `MIMI_PUBLISH=true` e il secret `CLOUDFLARE_API_TOKEN`: finché mancano, la CI resta verde e il rilascio resta manuale con `npm run deploy`.
+
+Il build legge il kit da `shared/videogames-kit` e i token da `dist/site-privacy`: nessun percorso fuori dal repository.

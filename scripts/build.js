@@ -9,9 +9,9 @@ const root = resolve(import.meta.dirname, '..');
 const [html, css, kitTokensCss, kitUiCss, kitIntegrationCss] = await Promise.all([
   readFile(join(root, 'src/index.html'), 'utf8'),
   readFile(join(root, 'src/style.css'), 'utf8'),
-  readFile(join(root, '../videogames-kit/site-privacy/design-tokens.css'), 'utf8'),
-  readFile(join(root, '../videogames-kit/styles/game-ui.css'), 'utf8'),
-  readFile(join(root, '../videogames-kit/styles/integration.css'), 'utf8')
+  readFile(join(root, 'dist/site-privacy/design-tokens.css'), 'utf8'),
+  readFile(join(root, 'shared/videogames-kit/styles/game-ui.css'), 'utf8'),
+  readFile(join(root, 'shared/videogames-kit/styles/integration.css'), 'utf8')
 ]);
 
 const bundle = await build({

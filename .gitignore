@@ -1,3 +1,4 @@
 node_modules/
 .wrangler/
 artifacts/**/browser-profile-*/
+artifacts/game-kit/
