@@ -79,6 +79,12 @@ class MimiApp {
     // Cat character click
     const cat = document.getElementById('cat');
     cat?.addEventListener('click', () => this.meowAndBounce());
+    cat?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        this.meowAndBounce();
+      }
+    });
 
     // Preposition buttons
     PREPOSITION_KEYS.forEach((key) => {
@@ -93,8 +99,13 @@ class MimiApp {
 
   public setMode(mode: GameMode): void {
     this.state.mode = mode;
-    document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
-    document.getElementById(`btn-mode-${mode}`)?.classList.add('active');
+    document.querySelectorAll('.mode-btn').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    const activeMode = document.getElementById(`btn-mode-${mode}`);
+    activeMode?.classList.add('active');
+    activeMode?.setAttribute('aria-pressed', 'true');
 
     const stage = document.getElementById('stage');
 
@@ -301,16 +312,23 @@ class MimiApp {
 
   private launchConfetti(): void {
     const colors = ['#ff5964', '#ffd166', '#06d6a0', '#118ab2', '#9d4edd', '#ff9f1c'];
+    let rngState = (0x9e3779b9 + this.confettiParticles.length) | 0;
+    const next = () => {
+      rngState = (rngState + 0x6d2b79f5) | 0;
+      let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
     for (let i = 0; i < 70; i++) {
       this.confettiParticles.push({
-        x: this.confettiCanvas.width / 2 + (Math.random() * 200 - 100),
+        x: this.confettiCanvas.width / 2 + (next() * 200 - 100),
         y: this.confettiCanvas.height * 0.45,
-        vx: (Math.random() - 0.5) * 16,
-        vy: (Math.random() - 0.9) * 14,
-        size: Math.random() * 9 + 6,
-        color: colors[Math.floor(Math.random() * colors.length)] ?? '#ffd166',
-        rotation: Math.random() * 360,
-        rotSpeed: (Math.random() - 0.5) * 12,
+        vx: (next() - 0.5) * 16,
+        vy: (next() - 0.9) * 14,
+        size: next() * 9 + 6,
+        color: colors[Math.floor(next() * colors.length)] ?? '#ffd166',
+        rotation: next() * 360,
+        rotSpeed: (next() - 0.5) * 12,
         alpha: 1
       });
     }

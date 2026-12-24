@@ -126,11 +126,36 @@ export function createInitialState(): GameState {
   };
 }
 
-export function pickRandomPreposition(exclude?: PrepositionKey | null): PrepositionKey {
+function createDefaultRng(): () => number {
+  let seed = Date.now() >>> 0;
+  try {
+    if (typeof window !== 'undefined') {
+      const m = /(?:^|[#&])seed=(\d+)/.exec(window.location.hash);
+      const q = new URLSearchParams(window.location.search).get('seed');
+      const raw = m?.[1] ?? (q && /^\d+$/.test(q) ? q : null);
+      if (raw) seed = Number.parseInt(raw, 10) >>> 0;
+    }
+  } catch {
+    // Non-browser environment
+  }
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export const defaultRng: () => number = createDefaultRng();
+
+export function pickRandomPreposition(
+  exclude?: PrepositionKey | null,
+  random: () => number = defaultRng
+): PrepositionKey {
   const pool = exclude
     ? PREPOSITION_KEYS.filter((k) => k !== exclude)
     : PREPOSITION_KEYS;
-  const idx = Math.floor(Math.random() * pool.length);
+  const idx = Math.floor(random() * pool.length);
   return pool[idx] ?? 'on';
 }
 
